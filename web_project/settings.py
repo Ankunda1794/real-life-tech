@@ -4,42 +4,66 @@ Django settings for web_project project.
 
 import os
 from pathlib import Path
+
+import dj_database_url
 from dotenv import load_dotenv
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+
+# ============================================
+# BASE DIRECTORY
+# ============================================
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load environment variables from .env (project root)
 load_dotenv(BASE_DIR / '.env')
 
 
 # ============================================
 # SECURITY
 # ============================================
-SECRET_KEY = os.getenv(
-    'SECRET_KEY',
-    'django-insecure-sr(xy7q-o7@ddss6vxpco3qm4tpcd+p+n6ric_xzeh!u(m(wu7'
-)
+DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
 
-DEBUG = os.getenv('DEBUG', 'True') == 'True'
+SECRET_KEY = os.getenv('SECRET_KEY')
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = 'django-insecure-local-development-only'
+    else:
+        raise ValueError(
+            'SECRET_KEY must be set in environment variables.'
+        )
+
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    'real-life-tech.onrender.com',
+]
+
+RENDER_EXTERNAL_HOSTNAME = os.getenv('RENDER_EXTERNAL_HOSTNAME')
+
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://real-life-tech.onrender.com',
+]
 
 
 # ============================================
 # CLOUDINARY CONFIGURATION
 # ============================================
 CLOUDINARY_STORAGE = {
-    'CLOUD_NAME': os.getenv('CLOUDINARY_CLOUD_NAME', 'dmms1xlhn'),
-    'API_KEY':    os.getenv('CLOUDINARY_API_KEY',    '447643183793198'),
-    'API_SECRET': os.getenv('CLOUDINARY_API_SECRET', 'B0EX3mpKF0I5fEm5tTi6fMXZpWQ'),
+    'CLOUD_NAME': os.getenv('CLOUDINARY_CLOUD_NAME'),
+    'API_KEY': os.getenv('CLOUDINARY_API_KEY'),
+    'API_SECRET': os.getenv('CLOUDINARY_API_SECRET'),
 }
 
 import cloudinary
+
 cloudinary.config(
     cloud_name=CLOUDINARY_STORAGE['CLOUD_NAME'],
     api_key=CLOUDINARY_STORAGE['API_KEY'],
     api_secret=CLOUDINARY_STORAGE['API_SECRET'],
+    secure=True,
 )
 
 
@@ -62,6 +86,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
+
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -99,10 +125,11 @@ WSGI_APPLICATION = 'web_project.wsgi.application'
 # DATABASE
 # ============================================
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(
+        default=f'sqlite:///{BASE_DIR / "db.sqlite3"}',
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
 }
 
 
@@ -110,10 +137,22 @@ DATABASES = {
 # PASSWORD VALIDATION
 # ============================================
 AUTH_PASSWORD_VALIDATORS = [
-    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+    {
+        'NAME':
+        'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'
+    },
+    {
+        'NAME':
+        'django.contrib.auth.password_validation.MinimumLengthValidator'
+    },
+    {
+        'NAME':
+        'django.contrib.auth.password_validation.CommonPasswordValidator'
+    },
+    {
+        'NAME':
+        'django.contrib.auth.password_validation.NumericPasswordValidator'
+    },
 ]
 
 
@@ -121,8 +160,11 @@ AUTH_PASSWORD_VALIDATORS = [
 # INTERNATIONALIZATION
 # ============================================
 LANGUAGE_CODE = 'en-us'
+
 TIME_ZONE = 'UTC'
+
 USE_I18N = True
+
 USE_TZ = True
 
 
@@ -130,7 +172,11 @@ USE_TZ = True
 # STATIC FILES
 # ============================================
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [BASE_DIR / 'static']
+
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
+
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
@@ -138,9 +184,37 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # MEDIA FILES
 # ============================================
 MEDIA_URL = '/media/'
+
 MEDIA_ROOT = BASE_DIR / 'media'
 
-DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+
+# ============================================
+# FILE STORAGE
+# ============================================
+STORAGES = {
+    'default': {
+        'BACKEND':
+        'cloudinary_storage.storage.MediaCloudinaryStorage',
+    },
+    'staticfiles': {
+        'BACKEND':
+        'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
+
+
+# ============================================
+# HTTPS SECURITY FOR RENDER
+# ============================================
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = (
+        'HTTP_X_FORWARDED_PROTO',
+        'https',
+    )
+
+    SESSION_COOKIE_SECURE = True
+
+    CSRF_COOKIE_SECURE = True
 
 
 # ============================================
@@ -150,23 +224,38 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 # ============================================
-# SITE URL — used in email links (password reset, placement letter)
+# SITE URL
 # ============================================
-SITE_URL = os.getenv('SITE_URL', 'http://127.0.0.1:8000')
+SITE_URL = os.getenv(
+    'SITE_URL',
+    'https://real-life-tech.onrender.com'
+)
 
 
 # ============================================
-# EMAIL — Gmail SMTP
+# EMAIL — GMAIL SMTP
 # ============================================
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
 EMAIL_HOST = 'smtp.gmail.com'
+
 EMAIL_PORT = 587
+
 EMAIL_USE_TLS = True
+
 EMAIL_USE_SSL = False
 
-EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', 'ankundagod8@gmail.com')
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
+
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
 
-DEFAULT_FROM_EMAIL = f"Real Life Technologies <{EMAIL_HOST_USER}>"
-ADMIN_EMAIL = os.getenv('ADMIN_EMAIL', EMAIL_HOST_USER)
+DEFAULT_FROM_EMAIL = (
+    f'Real Life Technologies <{EMAIL_HOST_USER}>'
+)
+
+ADMIN_EMAIL = os.getenv(
+    'ADMIN_EMAIL',
+    EMAIL_HOST_USER
+)
+
 EMAIL_TIMEOUT = 15
