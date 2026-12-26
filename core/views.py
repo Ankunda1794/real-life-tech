@@ -433,6 +433,11 @@ def register_page(request):
 
 def login_page(request):
     if request.user.is_authenticated:
+        try:
+            if request.user.profile.role == 'admin':
+                return redirect('core:admin_dashboard')
+        except UserProfile.DoesNotExist:
+            pass
         return redirect('core:home')
 
     if request.method == 'POST':
