@@ -3,6 +3,10 @@
 
 {% block title %}Home - Realife Technologies{% endblock %}
 
+{% block extra_head %}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% endblock %}
+
 {% block extra_css %}
 <style>
     /* ============================================
@@ -91,24 +95,6 @@
     }
     .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
 
-    /* Eyebrow badge */
-    .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: rgba(245, 200, 66, 0.15);
-        color: #b88a00;
-        font-weight: 700;
-        font-size: 0.82rem;
-        letter-spacing: 0.4px;
-        padding: 8px 16px;
-        border-radius: 50px;
-        border: 1px solid rgba(245, 200, 66, 0.35);
-        margin-bottom: 22px;
-        text-transform: uppercase;
-    }
-    .hero-badge i { font-size: 1rem; color: #f5c842; }
-
     /* Trust indicators */
     .hero-trust {
         display: flex;
@@ -153,6 +139,9 @@
         background-repeat: no-repeat;
         opacity: 0;
         transition: opacity 1.2s ease;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        will-change: opacity;
     }
     .hero-image-stack .hero-slide.active { opacity: 1; }
     .hero-image-stack::after {
@@ -438,12 +427,6 @@
         gap: 60px;
         align-items: center;
     }
-    @media (max-width: 992px) {
-        .why-wrapper {
-            grid-template-columns: 1fr;
-            gap: 40px;
-        }
-    }
 
     .why-image-wrap {
         position: relative;
@@ -560,84 +543,81 @@
     .cta-section h2 { letter-spacing: -0.02em; }
 
     /* ============================================
-       RESPONSIVE
+       KEEP DESKTOP LAYOUT ON ALL SCREENS
        ============================================ */
     @media (max-width: 992px) {
-        .hero-section { min-height: 480px; }
-        .hero-section .hero-row { min-height: 480px; }
-        .hero-image-stack { min-height: 480px; }
+        /* Slightly reduce padding/fonts but keep the SAME structure */
         .hero-section .hero-text-col { padding: 60px 40px; }
-        .hero-title { font-size: 2.2rem; }
-        .hero-subtitle { font-size: 1rem; }
+        .hero-title { font-size: 2.4rem; }
+        .hero-subtitle { font-size: 1.05rem; }
+        .hero-image-stack { min-height: 560px; }
 
         .stats-section { padding: 60px 0; }
-        .stats-heading { font-size: 1.8rem; }
-        .stats-paragraph { font-size: 0.95rem; }
-        .stats-photo-wrap { aspect-ratio: 16 / 10; margin-top: 24px; }
+        .stats-heading { font-size: 2rem; }
 
-        .why-heading { font-size: 1.8rem; }
-        .why-intro { font-size: 1rem; }
+        .why-heading { font-size: 2rem; }
         .why-bullets li { font-size: 1.05rem; }
     }
+
     @media (max-width: 768px) {
+        /* DO NOT restructure — just scale down slightly so the desktop
+           layout still fits. Hero stays side-by-side. */
         .hero-section { min-height: 420px; }
         .hero-section .hero-row { min-height: 420px; }
         .hero-image-stack { min-height: 420px; }
-        .hero-section .hero-text-col { padding: 40px 22px; }
-        .hero-title { font-size: 1.6rem; margin-bottom: 12px; }
-        .hero-subtitle { font-size: 0.9rem; margin: 12px 0 20px; }
-        .hero-buttons { gap: 8px; }
+        .hero-section .hero-text-col { padding: 36px 24px; }
+        .hero-title { font-size: 1.7rem; }
+        .hero-subtitle { font-size: 0.9rem; }
         .btn-gold, .btn-outline-gold { padding: 10px 18px; font-size: 0.82rem; }
+        .hero-trust { gap: 8px 14px; margin-top: 18px; padding-top: 14px; }
+        .trust-item { font-size: 0.78rem; }
 
-        .section-title { font-size: 1.7rem; }
-
-        .project-card { padding: 24px 20px; min-height: 0; }
-        .project-title { font-size: 1.15rem; }
-        .project-desc { font-size: 0.9rem; }
-
-        .unified-block { padding: 24px 20px; }
-
-        .projects-split { grid-template-columns: 1fr; gap: 40px; }
-
-        .why-section { padding: 60px 0; }
-        .why-heading { font-size: 1.5rem; }
-        .why-intro { font-size: 0.98rem; }
-        .why-bullets li { font-size: 1rem; }
-        .why-tick { width: 26px; height: 26px; font-size: 0.85rem; }
-        .why-youtube-overlay .youtube-circle { width: 68px; height: 68px; font-size: 1.9rem; }
-
-        /* Headings centred on mobile */
-        .hero-title,
-        .stats-heading,
-        .section-title,
-        .why-heading,
-        .why-intro,
-        .cta-section h2 { text-align: center; }
-
-        .unified-block .section-header { text-align: center; }
-        .section-subtitle { text-align: center; }
-        .hero-text-col .hero-inner-text { text-align: center; }
-        .hero-buttons { justify-content: center; }
-        .stats-section .col-lg-5 { text-align: center; }
-        .why-content .why-intro { text-align: center; }
-    }
-    @media (max-width: 576px) {
         .stats-section { padding: 50px 0; }
-        .stats-heading { font-size: 1.4rem; }
-        .stats-paragraph { font-size: 0.92rem; line-height: 1.65; }
-        .stats-photo-wrap { aspect-ratio: 4 / 3; }
+        .stats-heading { font-size: 1.6rem; }
+        .stats-paragraph { font-size: 0.92rem; }
 
-        .projects-section { padding: 50px 0; }
+        .projects-section { padding: 60px 0; }
+        .projects-split { grid-template-columns: 1fr; gap: 28px; }
+        .section-title { font-size: 1.7rem; }
+        .project-card { padding: 22px 18px; min-height: 0; }
         .project-title { font-size: 1.1rem; }
         .project-desc { font-size: 0.88rem; }
+        .unified-block { padding: 22px 18px; }
+        .client-item { padding: 10px 12px; }
+        .client-logo { width: 36px; height: 36px; }
+        .client-name { font-size: 0.86rem; }
 
-        .unified-block { padding: 20px 16px; }
-        .client-item { padding: 11px 12px; }
-
-        .why-image-wrap { aspect-ratio: 4 / 3; }
-        .why-bullets li { font-size: 0.96rem; line-height: 1.65; }
+        .why-wrapper { grid-template-columns: 1fr; gap: 30px; }
+        .why-section { padding: 60px 0; }
+        .why-heading { font-size: 1.6rem; }
+        .why-intro { font-size: 0.95rem; }
+        .why-bullets li { font-size: 0.95rem; }
         .why-tick { width: 24px; height: 24px; font-size: 0.8rem; }
         .why-youtube-overlay .youtube-circle { width: 60px; height: 60px; font-size: 1.6rem; }
+    }
+
+    @media (max-width: 576px) {
+        .hero-section { min-height: 360px; }
+        .hero-section .hero-row { min-height: 360px; }
+        .hero-image-stack { min-height: 360px; }
+        .hero-section .hero-text-col { padding: 28px 18px; }
+        .hero-title { font-size: 1.4rem; }
+        .hero-subtitle { font-size: 0.85rem; }
+        .hero-buttons { gap: 8px; }
+        .btn-gold, .btn-outline-gold { padding: 9px 14px; font-size: 0.78rem; }
+
+        .stats-section { padding: 40px 0; }
+        .stats-heading { font-size: 1.4rem; }
+        .stats-paragraph { font-size: 0.88rem; }
+
+        .projects-section { padding: 50px 0; }
+        .section-title { font-size: 1.5rem; }
+        .project-title { font-size: 1.05rem; }
+        .project-desc { font-size: 0.85rem; }
+
+        .why-section { padding: 50px 0; }
+        .why-heading { font-size: 1.4rem; }
+        .why-bullets li { font-size: 0.9rem; }
     }
 </style>
 {% endblock %}
@@ -646,7 +626,13 @@
 {% block content %}
 
 <!-- ============================================
-
+     HERO SECTION
+     ============================================ -->
+<section class="hero-section">
+    <div class="hero-container">
+        <div class="hero-row row g-0">
+            <div class="col-7 col-lg-6 hero-text-col">
+                <div class="hero-inner-text">
 
                     <h1 class="hero-title">
                         Build the Future with <span>Modern Technology</span>
@@ -691,7 +677,6 @@
                     <div class="hero-slide" style="background-image: url('{% static 'images/pic4.jpeg' %}');"></div>
                     <div class="hero-slide" style="background-image: url('{% static 'images/pic3.jpeg' %}');"></div>
                     <div class="hero-slide" style="background-image: url('{% static 'images/pic5.jpeg' %}');"></div>
-                    <!-- Dots removed -->
                 </div>
             </div>
         </div>
