@@ -1,0 +1,244 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Team Members — Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .team-admin-wrap { padding: 24px; }
+    .team-admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    .team-admin-header h2 { margin: 0; font-weight: 700; color: #1a1a2e; }
+    .btn-add { background: #f5c842; color: #1a1a2e; border: none; padding: 10px 22px; border-radius: 8px; font-weight: 600; }
+    .btn-add:hover { background: #e6b83a; }
+
+    .team-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .team-table th { background: #1a1a2e; color: #fff; padding: 12px; text-align: left; font-size: 0.85rem; font-weight: 600; }
+    .team-table td { padding: 12px; border-bottom: 1px solid #eee; vertical-align: middle; }
+    .team-table tr:last-child td { border-bottom: none; }
+    .team-thumb { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #f5c842; }
+    .team-thumb-empty { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: #eee; color: #999; }
+    .badge-active { background: #d1fadf; color: #05603a; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+    .badge-inactive { background: #fee4e2; color: #b42318; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+    .btn-icon { border: none; background: transparent; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+    .btn-icon.edit { color: #0f3460; }
+    .btn-icon.delete { color: #b42318; }
+    .btn-icon:hover { background: #f5f5f5; }
+
+    .modal-content { border-radius: 14px; border: none; }
+    .modal-header { background: #1a1a2e; color: #fff; border-radius: 14px 14px 0 0; }
+    .modal-header .btn-close { filter: invert(1); }
+    .form-label { font-weight: 600; color: #1a1a2e; font-size: 0.88rem; }
+    .form-control, .form-select { border-radius: 8px; }
+    .social-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 576px) { .social-group { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="team-admin-wrap">
+
+    <div class="team-admin-header">
+        <h2>Team Members</h2>
+        <button class="btn-add" data-bs-toggle="modal" data-bs-target="#addModal">
+            <i class="bi bi-plus-lg"></i> Add Member
+        </button>
+    </div>
+
+    {% if messages %}
+        {% for msg in messages %}
+            <div class="alert alert-{{ msg.tags }} alert-dismissible fade show" role="alert">
+                {{ msg }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if members %}
+    <div class="table-responsive">
+        <table class="team-table">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Order</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in members %}
+                <tr>
+                    <td>
+                        {% if m.photo %}
+                            <img src="{{ m.photo.url }}" alt="{{ m.name }}" class="team-thumb">
+                        {% else %}
+                            <span class="team-thumb-empty"><i class="bi bi-person"></i></span>
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ m.name }}</strong></td>
+                    <td>{{ m.role }}</td>
+                    <td>{{ m.order }}</td>
+                    <td>
+                        {% if m.is_active %}
+                            <span class="badge-active">Active</span>
+                        {% else %}
+                            <span class="badge-inactive">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <button class="btn-icon edit"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editModal{{ m.id }}"
+                                title="Edit">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <form method="post" style="display:inline;"
+                              onsubmit="return confirm('Delete {{ m.name }}?');">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="member_id" value="{{ m.id }}">
+                            <button type="submit" class="btn-icon delete" title="Delete">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                <div class="modal fade" id="editModal{{ m.id }}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <form method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="edit">
+                                <input type="hidden" name="member_id" value="{{ m.id }}">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Edit {{ m.name }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="mb-2">
+                                        <label class="form-label">Name</label>
+                                        <input type="text" name="name" class="form-control" value="{{ m.name }}" required>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label class="form-label">Role</label>
+                                        <input type="text" name="role" class="form-control" value="{{ m.role }}" required>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label class="form-label">Bio</label>
+                                        <textarea name="bio" class="form-control" rows="2">{{ m.bio }}</textarea>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label class="form-label">Photo</label>
+                                        <input type="file" name="photo" class="form-control" accept="image/*">
+                                        {% if m.photo %}<small class="text-muted">Current photo will stay unless replaced.</small>{% endif %}
+                                    </div>
+                                    <div class="social-group mb-2">
+                                        <div>
+                                            <label class="form-label">Email</label>
+                                            <input type="email" name="email" class="form-control" value="{{ m.email }}">
+                                        </div>
+                                        <div>
+                                            <label class="form-label">Order</label>
+                                            <input type="number" name="order" class="form-control" value="{{ m.order }}">
+                                        </div>
+                                    </div>
+                                    <div class="social-group mb-2">
+                                        <div>
+                                            <label class="form-label">LinkedIn</label>
+                                            <input type="url" name="linkedin" class="form-control" value="{{ m.linkedin }}">
+                                        </div>
+                                        <div>
+                                            <label class="form-label">Twitter / X</label>
+                                            <input type="url" name="twitter" class="form-control" value="{{ m.twitter }}">
+                                        </div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label class="form-label">Instagram</label>
+                                        <input type="url" name="instagram" class="form-control" value="{{ m.instagram }}">
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="is_active" {% if m.is_active %}checked{% endif %}>
+                                        <label class="form-check-label">Active (show on About page)</label>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="alert alert-info">No team members yet. Click <strong>Add Member</strong> to create the first one.</div>
+    {% endif %}
+
+</div>
+
+<div class="modal fade" id="addModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Team Member</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label class="form-label">Name *</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Role *</label>
+                        <input type="text" name="role" class="form-control" placeholder="e.g. CEO, Lead Developer" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Bio</label>
+                        <textarea name="bio" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Photo</label>
+                        <input type="file" name="photo" class="form-control" accept="image/*">
+                    </div>
+                    <div class="social-group mb-2">
+                        <div>
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control">
+                        </div>
+                        <div>
+                            <label class="form-label">Order</label>
+                            <input type="number" name="order" class="form-control" value="0">
+                        </div>
+                    </div>
+                    <div class="social-group mb-2">
+                        <div>
+                            <label class="form-label">LinkedIn</label>
+                            <input type="url" name="linkedin" class="form-control" placeholder="https://linkedin.com/in/...">
+                        </div>
+                        <div>
+                            <label class="form-label">Twitter / X</label>
+                            <input type="url" name="twitter" class="form-control" placeholder="https://x.com/...">
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Instagram</label>
+                        <input type="url" name="instagram" class="form-control" placeholder="https://instagram.com/...">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

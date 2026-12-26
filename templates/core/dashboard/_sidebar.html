@@ -1,0 +1,52 @@
+<aside class="dash-sidebar">
+    <div class="dash-brand">
+        <i class="bi bi-code-square"></i>
+        <span>Real Life Technologies</span>
+    </div>
+
+    <nav class="dash-nav">
+        <a href="{% url 'core:admin_dashboard' %}"
+           class="dash-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+            <i class="bi bi-grid-1x2"></i> Overview
+        </a>
+
+        <a href="{% url 'core:admin_pending' %}"
+           class="dash-link {% if request.resolver_match.url_name == 'admin_pending' %}active{% endif %}">
+            <i class="bi bi-people"></i> Users
+        </a>
+
+        <a href="{% url 'core:admin_clients' %}"
+           class="dash-link {% if request.resolver_match.url_name == 'admin_clients' %}active{% endif %}">
+            <i class="bi bi-briefcase"></i> Clients
+        </a>
+
+        <a href="{% url 'core:admin_projects' %}"
+           class="dash-link {% if request.resolver_match.url_name == 'admin_projects' %}active{% endif %}">
+            <i class="bi bi-kanban"></i> Projects
+        </a>
+
+        <a href="{% url 'core:admin_team' %}"
+           class="dash-link {% if request.resolver_match.url_name == 'admin_team' %}active{% endif %}">
+            <i class="bi bi-person-badge"></i> Team
+        </a>
+
+        <a href="{% url 'core:admin_internships' %}"
+           class="dash-link {% if request.resolver_match.url_name == 'admin_internships' %}active{% endif %}">
+            <i class="bi bi-mortarboard"></i> Internships
+        </a>
+
+        <a href="{% url 'core:admin_messages' %}"
+           class="dash-link {% if request.resolver_match.url_name == 'admin_messages' %}active{% endif %}">
+            <i class="bi bi-envelope"></i> Messages
+        </a>
+
+        <hr class="dash-divider">
+
+        <a href="{% url 'core:home' %}" class="dash-link">
+            <i class="bi bi-box-arrow-up-right"></i> View Site
+        </a>
+        <a href="{% url 'core:logout' %}" class="dash-link">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </nav>
+</aside>

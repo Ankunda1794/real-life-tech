@@ -1,0 +1,47 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} - Web Development{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">{{ title }}</h1>
+            <p class="text-muted">{{ description }}</p>
+        </div>
+
+        {% if clients %}
+        <div class="row g-4">
+            {% for client in clients %}
+            <div class="col-6 col-md-4 col-lg-3">
+                {% if client.website_url %}
+                <a href="{{ client.website_url }}" target="_blank" rel="noopener"
+                   class="d-block text-decoration-none text-dark text-center p-4 border rounded-3 h-100 bg-white shadow-sm">
+                {% else %}
+                <div class="d-block text-center p-4 border rounded-3 h-100 bg-white shadow-sm">
+                {% endif %}
+                    <div class="d-flex align-items-center justify-content-center mb-3" style="height:80px;">
+                        {% if client.logo %}
+                        <img src="{{ client.logo.url }}" alt="{{ client.name }}"
+                             style="max-height:80px;max-width:100%;object-fit:contain;">
+                        {% else %}
+                        <span style="font-size:1.6rem;font-weight:800;color:#e0a800;">
+                            {{ client.name|slice:":2"|upper }}
+                        </span>
+                        {% endif %}
+                    </div>
+                    <p class="fw-bold mb-0">{{ client.name }}</p>
+                {% if client.website_url %}</a>{% else %}</div>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-people display-3 d-block mb-3"></i>
+            <h4>No clients yet</h4>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

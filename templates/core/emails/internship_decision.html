@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family:Arial,sans-serif; background:#f4f6fb; padding:24px;">
+  <div style="max-width:600px; margin:auto; background:#fff; border-radius:12px; overflow:hidden;">
+    <div style="background:#1a1a2e; color:#fff; padding:24px; text-align:center;">
+      <h2 style="margin:0; font-weight:700;">Realife Technologies</h2>
+    </div>
+    <div style="padding:32px 28px;">
+      <p style="font-size:16px;">Hi <strong>{{ internship.full_name }}</strong>,</p>
+
+      {% if status == 'approved' %}
+        <p style="font-size:16px; line-height:1.6;">
+          We're happy to let you know that your application for an internship
+          with Realife Technologies has been <strong style="color:#16a34a;">approved</strong>.
+        </p>
+        <p style="font-size:16px; line-height:1.6;">
+          Your placement letter is attached below. Please download it, review it,
+          and get in touch with us to confirm your start date.
+        </p>
+        <p style="text-align:center; margin:30px 0;">
+          <a href="{{ download_url }}"
+             style="background:#f5c842; color:#1a1a2e; padding:14px 32px;
+                    text-decoration:none; border-radius:8px; font-weight:700;">
+            Download Placement Letter (PDF)
+          </a>
+        </p>
+      {% else %}
+        <p style="font-size:16px; line-height:1.6;">
+          Thank you for taking the time to apply. After careful consideration, we
+          are unable to offer you a placement at this time.
+        </p>
+        <p style="font-size:16px; line-height:1.6;">
+          We encourage you to apply again in the future and wish you the best
+          with your studies.
+        </p>
+      {% endif %}
+
+      <p style="font-size:14px; color:#6c757d; margin-top:32px;">
+        Questions? Reply to <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
+      </p>
+    </div>
+    <div style="background:#f8f9fa; padding:16px; text-align:center; font-size:12px; color:#94a3b8;">
+      © Realife Technologies — The Technology that Inspires
+    </div>
+  </div>
+</body>
+</html>

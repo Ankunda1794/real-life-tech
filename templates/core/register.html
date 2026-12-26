@@ -1,0 +1,271 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Register - Web Development{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-wrapper {
+        min-height: calc(100vh - 120px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 50%, #d8dee9 100%);
+    }
+    body.dark-mode .auth-wrapper,
+    html.dark-mode .auth-wrapper {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 480px;
+        background: #fff;
+        border-radius: 22px;
+        padding: 44px 38px 38px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+    body.dark-mode .auth-card,
+    html.dark-mode .auth-card {
+        background: #1f252e;
+        border-color: rgba(255,255,255,0.06);
+    }
+
+    .auth-logo {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f5c842, #e6b83a);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 18px;
+        overflow: hidden;
+        padding: 0;
+    }
+    .auth-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .auth-title {
+        font-size: 1.7rem;
+        font-weight: 800;
+        color: #1a1a2e;
+        text-align: center;
+        margin: 0 0 6px;
+    }
+    body.dark-mode .auth-title,
+    html.dark-mode .auth-title { color: #f0f0f0; }
+
+    .auth-subtitle {
+        font-size: 0.95rem;
+        color: #6c757d;
+        text-align: center;
+        margin: 0 0 28px;
+    }
+    body.dark-mode .auth-subtitle,
+    html.dark-mode .auth-subtitle { color: #a0a8b0; }
+
+    .auth-card .form-label {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #1a1a2e;
+        margin-bottom: 6px;
+    }
+    body.dark-mode .auth-card .form-label,
+    html.dark-mode .auth-card .form-label { color: #e0e0e0; }
+
+    .auth-card .form-control,
+    .auth-card .form-select {
+        border-radius: 12px;
+        border: 1px solid #e0e0e0;
+        padding: 13px 16px;
+        font-size: 0.95rem;
+        background: #fff;
+        color: #1a1a2e;
+    }
+    body.dark-mode .auth-card .form-control,
+    body.dark-mode .auth-card .form-select,
+    html.dark-mode .auth-card .form-control,
+    html.dark-mode .auth-card .form-select {
+        background: #2a323d;
+        border-color: rgba(255,255,255,0.08);
+        color: #f0f0f0;
+    }
+    .auth-card .form-control:focus,
+    .auth-card .form-select:focus {
+        border-color: #e0a800;
+        box-shadow: 0 0 0 3px rgba(245,200,66,0.25);
+    }
+
+    .password-wrapper { position: relative; }
+    .password-wrapper .form-control { padding-right: 52px; }
+    .password-toggle {
+        position: absolute;
+        top: 50%;
+        right: 14px;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        padding: 4px;
+        cursor: pointer;
+        color: #6c757d;
+        line-height: 0;
+    }
+    .password-toggle:hover { color: #e0a800; }
+
+    .btn-auth {
+        width: 100%;
+        padding: 14px 24px;
+        border-radius: 50px;
+        background: #f5c842;
+        color: #1a1a2e;
+        font-weight: 700;
+        font-size: 1rem;
+        border: none;
+        transition: all 0.25s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    .btn-auth:hover {
+        background: #e6b83a;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(245,200,66,0.35);
+        color: #1a1a2e;
+    }
+
+    .auth-footer {
+        margin-top: 22px;
+        text-align: center;
+        font-size: 0.92rem;
+        color: #6c757d;
+    }
+    body.dark-mode .auth-footer,
+    html.dark-mode .auth-footer { color: #a0a8b0; }
+    .auth-footer a {
+        color: #b88a00;
+        font-weight: 600;
+        text-decoration: none;
+    }
+    .auth-footer a:hover { color: #e0a800; text-decoration: underline; }
+    body.dark-mode .auth-footer a,
+    html.dark-mode .auth-footer a { color: #f5c842; }
+
+    @media (max-width: 480px) {
+        .auth-card { padding: 32px 24px 26px; }
+        .auth-title { font-size: 1.4rem; }
+        .auth-logo { width: 62px; height: 62px; }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            <img src="{% static 'images/pic.JPG' %}" alt="Web Development">
+        </div>
+        <h1 class="auth-title">Create your account</h1>
+        <p class="auth-subtitle">Choose a role to continue</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'core:register' %}" novalidate>
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="role" class="form-label">Role <span class="text-danger">*</span></label>
+                <select name="role" id="role" class="form-select" required>
+                    {% if not admin_exists %}
+                    <option value="admin">Admin</option>
+                    {% endif %}
+                    <option value="it_specialist" selected>IT Specialist</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                <input type="email" name="email" id="email" class="form-control"
+                       required autocomplete="email">
+            </div>
+
+            <div class="mb-3">
+                <label for="phone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                <input type="tel" name="phone" id="phone" class="form-control"
+                       required autocomplete="tel">
+            </div>
+
+            <div class="mb-3">
+                <label for="password1" class="form-label">Password <span class="text-danger">*</span></label>
+                <div class="password-wrapper">
+                    <input type="password" name="password1" id="password1"
+                           class="form-control" required autocomplete="new-password">
+                    <button type="button" class="password-toggle"
+                            onclick="togglePassword('password1', this)" aria-label="Show password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="password2" class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                <div class="password-wrapper">
+                    <input type="password" name="password2" id="password2"
+                           class="form-control" required autocomplete="new-password">
+                    <button type="button" class="password-toggle"
+                            onclick="togglePassword('password2', this)" aria-label="Show password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-auth">
+                <i class="bi bi-person-plus"></i> Create Account
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account?
+            <a href="{% url 'core:login' %}">Sign in</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+    function togglePassword(fieldId, btn) {
+        var input = document.getElementById(fieldId);
+        var icon = btn.querySelector('i');
+        if (!input) return;
+
+        var hidden = input.type === 'password';
+        input.type = hidden ? 'text' : 'password';
+
+        icon.classList.toggle('bi-eye', !hidden);
+        icon.classList.toggle('bi-eye-slash', hidden);
+
+        btn.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
+    }
+</script>
+{% endblock %}

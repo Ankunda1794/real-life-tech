@@ -1,0 +1,691 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Internships - Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dash-layout {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        min-height: calc(100vh - 70px);
+        background: #f4f6fb;
+    }
+    body.dark-mode .dash-layout { background: #10141b; }
+
+    .dash-sidebar {
+        background: #1a1a2e;
+        padding: 28px 18px;
+        border-right: 1px solid rgba(255,255,255,0.06);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+    }
+    .dash-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 1.2rem;
+        margin-bottom: 32px;
+        padding-left: 8px;
+    }
+    .dash-brand i { color: #f5c842; font-size: 1.4rem; }
+
+    .dash-nav { display: flex; flex-direction: column; gap: 4px; }
+
+    .dash-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border-radius: 10px;
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+    .dash-link i { font-size: 1.05rem; width: 20px; text-align: center; }
+    .dash-link:hover {
+        background: rgba(245, 200, 66, 0.1);
+        color: #f5c842;
+    }
+    .dash-link.active {
+        background: #f5c842;
+        color: #1a1a2e;
+        font-weight: 700;
+    }
+    .dash-link.active i { color: #1a1a2e; }
+
+    .dash-divider {
+        border-color: rgba(255,255,255,0.08);
+        margin: 16px 0;
+    }
+
+    .dash-main { padding: 36px 40px; overflow-x: auto; }
+
+    .dash-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+    .dash-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #1a1a2e;
+        margin: 0;
+    }
+    body.dark-mode .dash-title { color: #f0f0f0; }
+    .dash-subtitle {
+        color: #6c757d;
+        font-size: 0.92rem;
+        margin: 4px 0 0;
+    }
+    body.dark-mode .dash-subtitle { color: #94a3b8; }
+
+    .panel {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid rgba(0,0,0,0.04);
+        overflow: hidden;
+        margin-bottom: 24px;
+    }
+    body.dark-mode .panel {
+        background: #1f252e;
+        border-color: rgba(255,255,255,0.06);
+    }
+    .panel-header {
+        padding: 16px 22px;
+        border-bottom: 1px solid #eef0f3;
+        font-weight: 700;
+        color: #1a1a2e;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    body.dark-mode .panel-header {
+        color: #f0f0f0;
+        border-color: rgba(255,255,255,0.06);
+    }
+    .panel-body { padding: 20px 22px; }
+
+    .status-header {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.92rem;
+    }
+    .status-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+    .status-dot.warn { background: #f5c842; }
+    .status-dot.ok { background: #22c55e; }
+    .status-dot.no { background: #94a3b8; }
+
+    .panel .table { margin: 0; }
+    .panel .table thead th {
+        background: #f8fafc;
+        border-bottom: 1px solid #eef0f3;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #6c757d;
+        padding: 14px 20px;
+    }
+    body.dark-mode .panel .table thead th {
+        background: #171c24;
+        color: #94a3b8;
+        border-color: rgba(255,255,255,0.06);
+    }
+    .panel .table tbody td {
+        padding: 14px 20px;
+        vertical-align: middle;
+    }
+    body.dark-mode .panel .table tbody td {
+        color: #e2e8f0;
+        border-color: rgba(255,255,255,0.06);
+    }
+    .panel .table tbody tr:hover { background: #f8fafc; }
+    body.dark-mode .panel .table tbody tr:hover { background: #232a35; }
+
+    .row-actions { display: inline-flex; gap: 6px; }
+    .row-actions .btn { padding: 5px 10px; font-size: 0.82rem; }
+
+    .empty-state {
+        text-align: center;
+        padding: 40px 10px;
+        color: #94a3b8;
+        font-size: 0.92rem;
+    }
+    .empty-state i {
+        font-size: 2.2rem;
+        color: #cbd5e1;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .modal-content {
+        border: none;
+        border-radius: 16px;
+    }
+    body.dark-mode .modal-content {
+        background: #1f252e;
+        color: #f0f0f0;
+    }
+    body.dark-mode .modal-header,
+    body.dark-mode .modal-footer {
+        border-color: rgba(255,255,255,0.06);
+    }
+
+    .panel .form-label,
+    .modal .form-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #1a1a2e;
+        margin-bottom: 4px;
+    }
+    body.dark-mode .panel .form-label,
+    body.dark-mode .modal .form-label { color: #cbd5e1; }
+    .panel .form-control,
+    .panel .form-select,
+    .modal .form-control,
+    .modal .form-select {
+        border-radius: 8px;
+        border: 1px solid #dfe3e8;
+        padding: 9px 12px;
+        font-size: 0.92rem;
+    }
+    body.dark-mode .panel .form-control,
+    body.dark-mode .panel .form-select,
+    body.dark-mode .modal .form-control,
+    body.dark-mode .modal .form-select {
+        background: #232a35;
+        border-color: rgba(255,255,255,0.08);
+        color: #f0f0f0;
+    }
+
+    @media (max-width: 768px) {
+        .dash-layout { grid-template-columns: 1fr; }
+        .dash-sidebar {
+            position: static;
+            height: auto;
+            padding: 18px;
+        }
+        .dash-nav { flex-direction: row; flex-wrap: wrap; }
+        .dash-link { flex: 1 0 auto; justify-content: center; }
+        .dash-main { padding: 24px 20px; }
+        .dash-divider { display: none; }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="dash-layout">
+
+    {% include 'core/dashboard/_sidebar.html' %}
+
+    <main class="dash-main">
+
+        <div class="dash-header">
+            <div>
+                <h1 class="dash-title">Internships</h1>
+                <p class="dash-subtitle">Review and manage internship applications</p>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for m in messages %}
+                <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags }}{% endif %} alert-dismissible fade show">
+                    {{ m }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- PENDING -->
+        <div class="panel">
+            <div class="panel-header">
+                <span class="status-header">
+                    <span class="status-dot warn"></span> Pending
+                </span>
+                <span class="badge bg-warning text-dark">{{ pending_count }}</span>
+            </div>
+            <div class="panel-body p-0">
+                {% if pending %}
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Institution</th>
+                                <th>Field</th>
+                                <th>Applied</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in pending %}
+                            <tr>
+                                <td><strong>{{ i.full_name }}</strong></td>
+                                <td>{{ i.email }}</td>
+                                <td>{{ i.phone|default:"—" }}</td>
+                                <td>{{ i.institution|default:"—" }}</td>
+                                <td>{{ i.field_of_study|default:"—" }}</td>
+                                <td><small class="text-muted">{{ i.created_at|date:"M d, Y H:i" }}</small></td>
+                                <td class="text-end">
+                                    <div class="row-actions">
+                                        <form method="POST" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="approve">
+                                            <input type="hidden" name="internship_id" value="{{ i.id }}">
+                                            <button class="btn btn-sm btn-success" title="Approve">
+                                                <i class="bi bi-check-lg"></i>
+                                            </button>
+                                        </form>
+                                        <form method="POST" class="d-inline">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="reject">
+                                            <input type="hidden" name="internship_id" value="{{ i.id }}">
+                                            <button class="btn btn-sm btn-outline-secondary" title="Reject">
+                                                <i class="bi bi-x-lg"></i>
+                                            </button>
+                                        </form>
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-primary"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#viewInternship{{ i.id }}"
+                                                title="View / Edit">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <i class="bi bi-inbox"></i>
+                    No pending applications.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- APPROVED -->
+        <div class="panel">
+            <div class="panel-header">
+                <span class="status-header">
+                    <span class="status-dot ok"></span> Approved
+                </span>
+                <span class="badge bg-success">{{ approved_count }}</span>
+            </div>
+            <div class="panel-body p-0">
+                {% if approved %}
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Institution</th>
+                                <th>Field</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in approved %}
+                            <tr>
+                                <td><strong>{{ i.full_name }}</strong></td>
+                                <td>{{ i.email }}</td>
+                                <td>{{ i.institution|default:"—" }}</td>
+                                <td>{{ i.field_of_study|default:"—" }}</td>
+                                <td class="text-end">
+                                    <div class="row-actions">
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-primary"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#viewInternship{{ i.id }}">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <form method="POST" class="d-inline"
+                                              onsubmit="return confirm('Delete {{ i.full_name|escapejs }}?');">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="delete">
+                                            <input type="hidden" name="internship_id" value="{{ i.id }}">
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <i class="bi bi-check2-circle"></i>
+                    No approved applications yet.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- REJECTED -->
+        <div class="panel">
+            <div class="panel-header">
+                <span class="status-header">
+                    <span class="status-dot no"></span> Rejected
+                </span>
+                <span class="badge bg-secondary">{{ rejected_count }}</span>
+            </div>
+            <div class="panel-body p-0">
+                {% if rejected %}
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Applied</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in rejected %}
+                            <tr>
+                                <td><strong>{{ i.full_name }}</strong></td>
+                                <td>{{ i.email }}</td>
+                                <td><small class="text-muted">{{ i.created_at|date:"M d, Y H:i" }}</small></td>
+                                <td class="text-end">
+                                    <div class="row-actions">
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-primary"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#viewInternship{{ i.id }}">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <form method="POST" class="d-inline"
+                                              onsubmit="return confirm('Delete {{ i.full_name|escapejs }}?');">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="delete">
+                                            <input type="hidden" name="internship_id" value="{{ i.id }}">
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <i class="bi bi-x-circle"></i>
+                    No rejected applications.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- ============================================================
+             MODALS (inlined — no separate include file required)
+             One modal per internship, IDs match data-bs-target above:
+                 #viewInternship{{ i.id }}
+             ============================================================ -->
+        {% for i in pending %}
+        <div class="modal fade" id="viewInternship{{ i.id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <form method="post" action="{% url 'core:admin_internships' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="edit">
+                        <input type="hidden" name="internship_id" value="{{ i.id }}">
+
+                        <div class="modal-header">
+                            <div>
+                                <h5 class="modal-title mb-0">{{ i.full_name }}</h5>
+                                <small class="text-muted">{{ i.email }}</small>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <span class="badge bg-warning text-dark">Pending</span>
+                                <small class="text-muted ms-2">Applied {{ i.created_at|date:"M d, Y · H:i" }}</small>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" name="full_name" class="form-control" value="{{ i.full_name }}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" name="email" class="form-control" value="{{ i.email }}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" name="phone" class="form-control" value="{{ i.phone }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Institution</label>
+                                    <input type="text" name="institution" class="form-control" value="{{ i.institution }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Field of Study</label>
+                                    <input type="text" name="field_of_study" class="form-control" value="{{ i.field_of_study }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Duration</label>
+                                    <input type="text" name="duration" class="form-control" value="{{ i.duration }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Start Date</label>
+                                    <input type="date" name="start_date" class="form-control" value="{{ i.start_date|date:'Y-m-d' }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Status</label>
+                                    <select name="status" class="form-select">
+                                        <option value="pending"  {% if i.status == 'pending' %}selected{% endif %}>Pending</option>
+                                        <option value="approved" {% if i.status == 'approved' %}selected{% endif %}>Approved</option>
+                                        <option value="rejected" {% if i.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Message</label>
+                                    <textarea name="message" class="form-control" rows="4">{{ i.message }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-warning fw-bold">
+                                <i class="bi bi-check2-circle me-1"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% for i in approved %}
+        <div class="modal fade" id="viewInternship{{ i.id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <form method="post" action="{% url 'core:admin_internships' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="edit">
+                        <input type="hidden" name="internship_id" value="{{ i.id }}">
+
+                        <div class="modal-header">
+                            <div>
+                                <h5 class="modal-title mb-0">{{ i.full_name }}</h5>
+                                <small class="text-muted">{{ i.email }}</small>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <span class="badge bg-success">Approved</span>
+                                <small class="text-muted ms-2">Applied {{ i.created_at|date:"M d, Y · H:i" }}</small>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" name="full_name" class="form-control" value="{{ i.full_name }}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" name="email" class="form-control" value="{{ i.email }}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" name="phone" class="form-control" value="{{ i.phone }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Institution</label>
+                                    <input type="text" name="institution" class="form-control" value="{{ i.institution }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Field of Study</label>
+                                    <input type="text" name="field_of_study" class="form-control" value="{{ i.field_of_study }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Duration</label>
+                                    <input type="text" name="duration" class="form-control" value="{{ i.duration }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Start Date</label>
+                                    <input type="date" name="start_date" class="form-control" value="{{ i.start_date|date:'Y-m-d' }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Status</label>
+                                    <select name="status" class="form-select">
+                                        <option value="pending"  {% if i.status == 'pending' %}selected{% endif %}>Pending</option>
+                                        <option value="approved" {% if i.status == 'approved' %}selected{% endif %}>Approved</option>
+                                        <option value="rejected" {% if i.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Message</label>
+                                    <textarea name="message" class="form-control" rows="4">{{ i.message }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-warning fw-bold">
+                                <i class="bi bi-check2-circle me-1"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% for i in rejected %}
+        <div class="modal fade" id="viewInternship{{ i.id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <form method="post" action="{% url 'core:admin_internships' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="edit">
+                        <input type="hidden" name="internship_id" value="{{ i.id }}">
+
+                        <div class="modal-header">
+                            <div>
+                                <h5 class="modal-title mb-0">{{ i.full_name }}</h5>
+                                <small class="text-muted">{{ i.email }}</small>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <span class="badge bg-secondary">Rejected</span>
+                                <small class="text-muted ms-2">Applied {{ i.created_at|date:"M d, Y · H:i" }}</small>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" name="full_name" class="form-control" value="{{ i.full_name }}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" name="email" class="form-control" value="{{ i.email }}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" name="phone" class="form-control" value="{{ i.phone }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Institution</label>
+                                    <input type="text" name="institution" class="form-control" value="{{ i.institution }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Field of Study</label>
+                                    <input type="text" name="field_of_study" class="form-control" value="{{ i.field_of_study }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Duration</label>
+                                    <input type="text" name="duration" class="form-control" value="{{ i.duration }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Start Date</label>
+                                    <input type="date" name="start_date" class="form-control" value="{{ i.start_date|date:'Y-m-d' }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Status</label>
+                                    <select name="status" class="form-select">
+                                        <option value="pending"  {% if i.status == 'pending' %}selected{% endif %}>Pending</option>
+                                        <option value="approved" {% if i.status == 'approved' %}selected{% endif %}>Approved</option>
+                                        <option value="rejected" {% if i.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Message</label>
+                                    <textarea name="message" class="form-control" rows="4">{{ i.message }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-warning fw-bold">
+                                <i class="bi bi-check2-circle me-1"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </main>
+</div>
+{% endblock %}

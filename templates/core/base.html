@@ -1,0 +1,700 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Realife Technologies{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+
+    <style>
+        /* ============ NAVBAR ============ */
+        .site-navbar {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%) !important;
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: 0.2px;
+        }
+        .navbar .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            padding: 8px 14px !important;
+            transition: color 0.2s ease;
+        }
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus,
+        .navbar .nav-link.active {
+            color: #f5c842 !important;
+        }
+
+        /* SERVICES DROPDOWN */
+        .nav-services-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.85) !important;
+            padding: 8px 14px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        .nav-services-toggle:hover,
+        .nav-services-toggle:focus,
+        .nav-item.dropdown.show .nav-services-toggle {
+            color: #f5c842 !important;
+        }
+        .nav-services-toggle::after {
+            font-family: "bootstrap-icons";
+            content: "\f282";
+            border: none;
+            font-size: 0.7rem;
+            margin-left: 2px;
+            transition: transform 0.2s ease;
+        }
+        .nav-item.dropdown.show .nav-services-toggle::after {
+            transform: rotate(180deg);
+        }
+        .nav-services-menu {
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.15);
+            padding: 8px;
+            margin-top: 6px;
+            min-width: 240px;
+        }
+        .nav-services-menu .dropdown-item {
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.92rem;
+            color: #1a1a2e;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .nav-services-menu .dropdown-item:hover {
+            background: #fff6d9;
+            color: #1a1a2e;
+        }
+        .nav-services-menu .dropdown-item i {
+            color: #b88a00;
+            margin-right: 8px;
+            width: 18px;
+            text-align: center;
+        }
+        .nav-services-menu hr {
+            margin: 6px 0;
+            opacity: 0.08;
+        }
+
+        /* APPLY FOR INTERNSHIP BUTTON */
+        .btn-apply-internship {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #dc2626;
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 12px 22px;
+            border-radius: 6px;
+            border: 2px solid #dc2626;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+            margin-left: 18px;
+            white-space: nowrap;
+        }
+        .btn-apply-internship:hover,
+        .btn-apply-internship:focus {
+            background: #b91c1c;
+            border-color: #b91c1c;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+        }
+        .btn-apply-internship i { font-size: 1.05rem; }
+
+        /* MOBILE MENU */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: rgba(15, 32, 39, 0.98);
+                border-radius: 16px;
+                margin-top: 14px;
+                padding: 24px 20px;
+                box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+                text-align: center;
+            }
+            .navbar-nav {
+                width: 100%;
+                gap: 4px;
+                align-items: stretch !important;
+            }
+            .navbar .nav-link,
+            .nav-services-toggle {
+                display: block;
+                width: 100%;
+                padding: 14px 20px !important;
+                font-size: 1rem;
+                font-weight: 600;
+                border-radius: 10px;
+                color: #ffffff !important;
+                transition: background 0.2s ease, color 0.2s ease;
+            }
+            .navbar .nav-link:hover,
+            .navbar .nav-link:focus,
+            .nav-services-toggle:hover,
+            .nav-services-toggle:focus,
+            .nav-item.dropdown.show .nav-services-toggle {
+                background: rgba(245, 200, 66, 0.15);
+                color: #f5c842 !important;
+            }
+            .nav-services-toggle {
+                justify-content: center;
+            }
+            .nav-services-menu {
+                position: static !important;
+                background: rgba(255, 255, 255, 0.06);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: none;
+                margin-top: 6px;
+                padding: 8px;
+                width: 100%;
+                transform: none !important;
+            }
+            .nav-services-menu .dropdown-item {
+                color: #cbd5e1;
+                text-align: center;
+                padding: 11px 14px;
+                border-radius: 8px;
+            }
+            .nav-services-menu .dropdown-item:hover {
+                background: rgba(245, 200, 66, 0.12);
+                color: #f5c842;
+            }
+            .nav-services-menu .dropdown-item i {
+                color: #f5c842;
+            }
+            .nav-services-menu hr {
+                opacity: 0.15;
+                margin: 8px 0;
+            }
+            .btn-apply-internship {
+                margin: 16px auto 0;
+                width: 100%;
+                max-width: 320px;
+                padding: 14px 22px;
+                font-size: 1rem;
+                display: flex;
+            }
+        }
+
+        /* ============================================================
+           REPEATING CTA STRIP
+           ============================================================ */
+        .cta-strip {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            padding: 24px 0;
+            overflow: hidden;
+            position: relative;
+            border-top: 1px solid rgba(245, 200, 66, 0.25);
+            border-bottom: 1px solid rgba(245, 200, 66, 0.25);
+        }
+        .cta-strip::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(245, 200, 66, 0.09) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-marquee {
+            display: flex;
+            width: max-content;
+            animation: ctaScroll 26s linear infinite;
+        }
+        .cta-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        .cta-track {
+            display: flex;
+            align-items: center;
+            gap: 56px;
+            padding-right: 56px;
+            white-space: nowrap;
+        }
+
+        .cta-phrase {
+            display: inline-flex;
+            align-items: center;
+            gap: 22px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+        }
+        .cta-phrase .phrase-text {
+            background: linear-gradient(90deg, #ffffff 0%, #f5c842 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            text-transform: uppercase;
+        }
+
+        /* ============================================================
+           CONTACT US BUTTON — gold gradient pill
+           ============================================================ */
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #f5c842 0%, #e6b83a 100%);
+            color: #0f2027 !important;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 12px 26px;
+            border-radius: 50px;
+            border: 2px solid #f5c842;
+            box-shadow:
+                0 6px 18px rgba(245, 200, 66, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transition: left 0.5s ease;
+        }
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+        .cta-btn:hover,
+        .cta-btn:focus {
+            background: linear-gradient(135deg, #ffd75a 0%, #f5c842 100%);
+            color: #0f2027 !important;
+            transform: translateY(-3px);
+            box-shadow:
+                0 10px 26px rgba(245, 200, 66, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            border-color: #ffd75a;
+        }
+        .cta-btn i {
+            font-size: 1rem;
+            transition: transform 0.2s ease;
+        }
+        .cta-btn:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Alternative: green WhatsApp-style button for "Get In Touch" */
+        .cta-btn-green {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: #ffffff !important;
+            border-color: #25d366;
+            box-shadow:
+                0 6px 18px rgba(37, 211, 102, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        .cta-btn-green:hover,
+        .cta-btn-green:focus {
+            background: linear-gradient(135deg, #2ee676 0%, #25d366 100%);
+            color: #ffffff !important;
+            border-color: #2ee676;
+            box-shadow:
+                0 10px 26px rgba(37, 211, 102, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .cta-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #f5c842;
+            flex-shrink: 0;
+            box-shadow: 0 0 14px rgba(245, 200, 66, 0.7);
+        }
+
+        @keyframes ctaScroll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @media (max-width: 768px) {
+            .cta-phrase {
+                font-size: 1.05rem;
+                gap: 14px;
+            }
+            .cta-track {
+                gap: 32px;
+                padding-right: 32px;
+            }
+            .cta-marquee {
+                animation-duration: 20s;
+            }
+            .cta-dot {
+                width: 8px;
+                height: 8px;
+            }
+            .cta-btn {
+                padding: 10px 20px;
+                font-size: 0.82rem;
+                gap: 6px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cta-marquee { animation: none; }
+            .cta-btn::before { display: none; }
+        }
+
+        /* ============ FOOTER ============ */
+        .site-footer {
+            position: relative;
+            color: #ffffff;
+            padding: 60px 0 0;
+            margin-top: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+        }
+        .site-footer > .container {
+            position: relative;
+            z-index: 2;
+        }
+        .site-footer h6 {
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.02rem;
+            margin-bottom: 18px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+        .site-footer p {
+            color: #f1f5f9;
+            font-weight: 700;
+            font-size: 0.94rem;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .site-footer a {
+            color: #f1f5f9;
+            text-decoration: none;
+            font-size: 0.94rem;
+            font-weight: 700;
+            transition: color 0.25s ease, padding-left 0.25s ease;
+            display: inline-block;
+        }
+        .site-footer a:hover { color: #f5c842; }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { position: relative; }
+        .footer-links a::before {
+            content: "›";
+            color: #f5c842;
+            margin-right: 8px;
+            font-weight: 900;
+            transition: margin-right 0.25s ease;
+        }
+        .footer-links a:hover { padding-left: 4px; }
+        .footer-contact { list-style: none; padding: 0; margin: 0; }
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: #f1f5f9;
+            font-size: 0.94rem;
+            font-weight: 700;
+        }
+        .footer-contact i { color: #f5c842; font-size: 1rem; margin-top: 3px; }
+        .footer-get-in-touch {
+            color: #f5c842 !important;
+            font-weight: 900 !important;
+            font-size: 1.05rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+        .footer-social { display: flex; gap: 12px; margin-top: 18px; }
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+        }
+        .footer-social a:hover {
+            background: #f5c842;
+            color: #1a1a2e;
+            border-color: #f5c842;
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px 0;
+            margin-top: 45px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: #f1f5f9;
+            font-weight: 700;
+        }
+        .footer-bottom span { color: #f5c842; font-weight: 900; }
+    </style>
+</head>
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <nav class="navbar navbar-expand-lg navbar-dark site-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand text-white" href="{% url 'core:home' %}">
+                <i class="bi bi-code-square me-1" style="color:#f5c842;"></i>
+                Reallife<span style="color:#f5c842;">Technologies</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navMenu"
+                    aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'core:about' %}">About</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-services-toggle"
+                           href="#"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            Services
+                        </a>
+                        <ul class="dropdown-menu nav-services-menu">
+                            <li>
+                                <a class="dropdown-item" href="{% url 'core:services' %}">
+                                    <i class="bi bi-grid"></i> All Services
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'core:services' %}#web-development">
+                                    <i class="bi bi-code-square"></i> Web Development
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'core:services' %}#mobile-development">
+                                    <i class="bi bi-phone"></i> Mobile App Development
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'core:services' %}#cloud">
+                                    <i class="bi bi-cloud"></i> Cloud Solutions
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'core:services' %}#cybersecurity">
+                                    <i class="bi bi-shield-check"></i> Cybersecurity
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'core:services' %}#consulting">
+                                    <i class="bi bi-briefcase"></i> IT Consulting
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="{% url 'core:contact' %}">Contact</a></li>
+
+                    <li class="nav-item">
+                        <a class="btn-apply-internship" href="{% url 'core:internship' %}">
+                            <i class="bi bi-mortarboard-fill"></i>
+                            Apply for Internship
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ MESSAGES ============ -->
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ============================================================
+         REPEATING CTA STRIP — with button-styled CTAs
+         ============================================================ -->
+    <section class="cta-strip" aria-label="Ready to Build Something Amazing">
+        <div class="cta-marquee">
+            <!-- Track 1 -->
+            <div class="cta-track">
+                <span class="cta-phrase">
+                    <span class="phrase-text">Ready to Build Something Amazing?</span>
+                    <a href="{% url 'core:contact' %}" class="cta-btn">
+                        Contact Us <i class="bi bi-arrow-right"></i>
+                    </a>
+                </span>
+                <span class="cta-dot"></span>
+                <span class="cta-phrase">
+                    <span class="phrase-text">Let's Create Innovative Technology Solutions Together</span>
+                    <a href="{% url 'core:contact' %}" class="cta-btn cta-btn-green">
+                        Get In Touch <i class="bi bi-arrow-right"></i>
+                    </a>
+                </span>
+                <span class="cta-dot"></span>
+                <span class="cta-phrase">
+                    <span class="phrase-text">Ready to Build Something Amazing?</span>
+                    <a href="{% url 'core:contact' %}" class="cta-btn">
+                        Contact Us <i class="bi bi-arrow-right"></i>
+                    </a>
+                </span>
+                <span class="cta-dot"></span>
+            </div>
+
+            <!-- Track 2 — duplicate, for seamless loop -->
+            <div class="cta-track" aria-hidden="true">
+                <span class="cta-phrase">
+                    <span class="phrase-text">Ready to Build Something Amazing?</span>
+                    <a href="{% url 'core:contact' %}" class="cta-btn">
+                        Contact Us <i class="bi bi-arrow-right"></i>
+                    </a>
+                </span>
+                <span class="cta-dot"></span>
+                <span class="cta-phrase">
+                    <span class="phrase-text">Let's Create Innovative Technology Solutions Together</span>
+                    <a href="{% url 'core:contact' %}" class="cta-btn cta-btn-green">
+                        Get In Touch <i class="bi bi-arrow-right"></i>
+                    </a>
+                </span>
+                <span class="cta-dot"></span>
+                <span class="cta-phrase">
+                    <span class="phrase-text">Ready to Build Something Amazing?</span>
+                    <a href="{% url 'core:contact' %}" class="cta-btn">
+                        Contact Us <i class="bi bi-arrow-right"></i>
+                    </a>
+                </span>
+                <span class="cta-dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer"
+            style="background-image: url('{% static 'images/pic3.jpeg' %}');">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand fw-bold text-white mb-3 d-inline-block" href="{% url 'core:home' %}" style="font-size:1.4rem;">
+                        <i class="bi bi-code-square me-1" style="color:#f5c842;"></i>
+                        Reallife<span style="color:#f5c842;">Technologies</span>
+                    </a>
+                    <p>We build modern, reliable, and scalable web solutions that help businesses grow in the digital age.</p>
+
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6>Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'core:home' %}">Home</a></li>
+                        <li><a href="{% url 'core:about' %}">About Us</a></li>
+                        <li><a href="{% url 'core:services' %}">Services</a></li>
+                        <li><a href="{% url 'core:contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h6>Our Services</h6>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'core:services' %}#web-development">Web Development</a></li>
+                        <li><a href="{% url 'core:services' %}#mobile-development">Mobile Apps</a></li>
+                        <li><a href="{% url 'core:services' %}#cloud">Cloud Solutions</a></li>
+                        <li><a href="{% url 'core:services' %}#cybersecurity">Cybersecurity</a></li>
+                        <li><a href="{% url 'core:services' %}#consulting">IT Consulting</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="footer-get-in-touch">Get in Touch</h6>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span>123 Tech Street,<br>Kampala, Uganda</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-telephone-fill"></i>
+                            <span>0765126851</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-envelope-fill"></i>
+                            <span>info@reallifetechnologies.com</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-clock-fill"></i>
+                            <span>Mon – Fri: 8:00 – 18:00</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; {% now "Y" %} <span>Reallife Technologies</span>. All rights reserved. Built with <i class="bi bi-heart-fill" style="color:#f5c842;"></i> in Uganda.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

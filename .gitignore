@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Django
+*.sqlite3
+*.log
+/staticfiles/
+/media/
+.env
+.env.*
+
+# Secrets / local settings
+local_settings.py
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node (if you use any frontend tooling)
+node_modules/

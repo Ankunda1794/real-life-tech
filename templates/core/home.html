@@ -1,0 +1,973 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Home - Realife Technologies{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ============================================
+       GLOBAL FONT — standard system fonts
+       ============================================ */
+    body,
+    .hero-section,
+    .stats-section,
+    .projects-section,
+    .why-section,
+    .cta-section {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ============================================
+       UNIFORM HEADING COLOUR
+       ============================================ */
+    .hero-title,
+    .stats-heading,
+    .section-title,
+    .why-heading,
+    .cta-section h2 {
+        color: #b88a00 !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.02em;
+    }
+    .hero-title span,
+    .stats-heading span,
+    .section-title span,
+    .why-heading span,
+    .cta-section h2 span {
+        color: #b88a00 !important;
+    }
+    .cta-section h2,
+    .cta-section h2 span {
+        color: #f5c842 !important;
+    }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero-section {
+        position: relative;
+        padding: 0;
+        overflow: hidden;
+        background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 50%, #d8dee9 100%);
+        color: #1a1a2e;
+        min-height: 560px;
+    }
+    .hero-section .hero-container {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0;
+    }
+    .hero-section .hero-row {
+        display: flex;
+        align-items: stretch;
+        min-height: 560px;
+        margin: 0;
+    }
+    .hero-section .hero-text-col {
+        display: flex;
+        align-items: center;
+        padding: 80px 60px;
+    }
+    .hero-inner-text { width: 100%; max-width: 620px; }
+
+    .hero-title {
+        font-size: 3rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        margin: 0 0 20px;
+    }
+    .hero-subtitle {
+        font-size: 1.15rem;
+        font-weight: 400;
+        line-height: 1.6;
+        margin: 20px 0 30px;
+        color: #4a5568;
+    }
+    .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+
+    /* Eyebrow badge */
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(245, 200, 66, 0.15);
+        color: #b88a00;
+        font-weight: 700;
+        font-size: 0.82rem;
+        letter-spacing: 0.4px;
+        padding: 8px 16px;
+        border-radius: 50px;
+        border: 1px solid rgba(245, 200, 66, 0.35);
+        margin-bottom: 22px;
+        text-transform: uppercase;
+    }
+    .hero-badge i { font-size: 1rem; color: #f5c842; }
+
+    /* Trust indicators */
+    .hero-trust {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        margin-top: 30px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(26, 26, 46, 0.08);
+    }
+    .trust-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #1a1a2e;
+        font-size: 0.88rem;
+        font-weight: 600;
+    }
+    .trust-item i { color: #16a34a; font-size: 1rem; }
+
+    /* Hero image carousel */
+    .hero-section .hero-image-col {
+        padding: 0;
+        display: flex;
+        align-items: stretch;
+        min-height: 100%;
+    }
+    .hero-image-stack {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 560px;
+        overflow: hidden;
+        clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+        border-radius: 0 24px 24px 0;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+    .hero-image-stack .hero-slide {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0;
+        transition: opacity 1.2s ease;
+    }
+    .hero-image-stack .hero-slide.active { opacity: 1; }
+    .hero-image-stack::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, rgba(26,26,46,0.35) 0%, rgba(26,26,46,0.08) 45%, rgba(26,26,46,0) 100%);
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    /* ============================================
+       BUTTONS
+       ============================================ */
+    .btn-gold {
+        background: #f5c842;
+        color: #1a1a2e;
+        padding: 14px 36px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+        border: none;
+    }
+    .btn-gold:hover {
+        background: #e6b83a;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(245, 200, 66, 0.28);
+        color: #1a1a2e;
+    }
+    .btn-outline-gold {
+        background: transparent;
+        color: #b88a00;
+        padding: 14px 36px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+        border: 2px solid #b88a00;
+    }
+    .btn-outline-gold:hover {
+        background: #f5c842;
+        color: #1a1a2e;
+        border-color: #f5c842;
+        transform: translateY(-2px);
+    }
+
+    /* ============================================
+       STATS
+       ============================================ */
+    .stats-section { padding: 80px 0; background: #eef3f8; }
+    .stats-heading {
+        font-size: 2.2rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 18px;
+        line-height: 1.25;
+    }
+    .stats-paragraph {
+        font-size: 1rem;
+        font-weight: 400;
+        color: #4a5568;
+        line-height: 1.75;
+        margin-bottom: 16px;
+    }
+    .stats-paragraph strong { color: #1a1a2e; font-weight: 600; }
+    .stats-photo-wrap {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        aspect-ratio: 4 / 3;
+        background: #d8e3ee;
+        width: 100%;
+    }
+    .stats-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s ease;
+    }
+    .stats-photo-wrap:hover .stats-photo { transform: scale(1.03); }
+
+    /* ============================================
+       PROJECTS + CLIENTS
+       ============================================ */
+    .projects-section { padding: 90px 0; background: #fdf6e3; }
+    .section-title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+    }
+    .section-subtitle {
+        color: #6c757d;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.6;
+    }
+    .projects-split {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 40px;
+        align-items: stretch;
+    }
+    .unified-block {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 32px 28px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+    }
+    .unified-block.projects-block { background: #ffffff; }
+    .unified-block.clients-block  { background: #f4f8fc; }
+    .unified-block .section-header { margin-bottom: 22px; }
+
+    .projects-carousel {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        flex: 1;
+    }
+    .projects-carousel .carousel-item { transition: transform 0.6s ease-in-out; }
+
+    .project-card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: #fff9ec;
+        border-radius: 16px;
+        padding: 30px 28px;
+        min-height: 220px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        border: 1px solid rgba(224, 168, 0, 0.18);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .project-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 34px rgba(245, 200, 66, 0.2);
+        border-color: #f5c842;
+        text-decoration: none;
+        color: inherit;
+    }
+    .project-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: #1a1a2e;
+        margin: 0 0 10px;
+        line-height: 1.3;
+    }
+    .project-desc {
+        font-size: 0.95rem;
+        color: #6c757d;
+        line-height: 1.65;
+        margin: 0 0 16px;
+    }
+    .project-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #b88a00;
+        font-weight: 600;
+        font-size: 0.92rem;
+        text-decoration: none;
+        border-bottom: 2px solid transparent;
+        transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .project-link:hover {
+        color: #e0a800;
+        border-bottom-color: #e0a800;
+    }
+
+    .projects-actions { margin-top: 22px; text-align: center; }
+
+    /* Clients */
+    .clients-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+    }
+    .client-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 16px;
+        background: #ffffff;
+        border-radius: 12px;
+        border: 1px solid rgba(0,0,0,0.06);
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.2s ease;
+    }
+    .client-item:hover {
+        transform: translateX(3px);
+        border-color: #f5c842;
+        box-shadow: 0 4px 14px rgba(245, 200, 66, 0.14);
+        text-decoration: none;
+        color: inherit;
+    }
+    .client-logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: #eef4fb;
+        border: 1px solid rgba(0,0,0,0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+    .client-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .client-logo .initials {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: #b88a00;
+    }
+    .client-info { flex: 1; min-width: 0; }
+    .client-name {
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: #1a1a2e;
+        margin: 0;
+        line-height: 1.35;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .client-arrow {
+        color: #b88a00;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+    }
+    .clients-empty {
+        padding: 40px 20px;
+        text-align: center;
+        color: #6c757d;
+        font-size: 0.9rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .clients-actions { margin-top: 22px; text-align: center; }
+    .projects-empty {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6c757d;
+    }
+    .projects-empty i {
+        font-size: 3rem;
+        color: #e0a800;
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    /* ============================================
+       WHY CHOOSE US
+       ============================================ */
+    .why-section {
+        padding: 90px 0;
+        background: #f8f9fa;
+        overflow: hidden;
+    }
+    .why-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+    }
+    @media (max-width: 992px) {
+        .why-wrapper {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+    }
+
+    .why-image-wrap {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+        aspect-ratio: 4 / 5;
+        background: #d8e3ee;
+    }
+    .why-image-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.7s ease;
+    }
+    .why-image-wrap:hover img { transform: scale(1.04); }
+
+    .why-youtube-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 3;
+        text-decoration: none;
+    }
+    .why-youtube-overlay .youtube-circle {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: #ff0000;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.3rem;
+        box-shadow: 0 15px 40px rgba(255, 0, 0, 0.45), 0 0 0 0 rgba(255, 0, 0, 0.5);
+        animation: ytPulse 2s ease-in-out infinite;
+        transition: transform 0.25s ease;
+    }
+    .why-youtube-overlay:hover .youtube-circle {
+        transform: scale(1.12);
+        box-shadow: 0 18px 50px rgba(255, 0, 0, 0.65), 0 0 0 0 rgba(255, 0, 0, 0.5);
+    }
+    .why-youtube-overlay:hover { text-decoration: none; }
+
+    @keyframes ytPulse {
+        0%, 100% {
+            transform: scale(1);
+            box-shadow: 0 15px 40px rgba(255, 0, 0, 0.45), 0 0 0 0 rgba(255, 0, 0, 0.5);
+        }
+        50% {
+            transform: scale(1.06);
+            box-shadow: 0 15px 40px rgba(255, 0, 0, 0.65), 0 0 0 16px rgba(255, 0, 0, 0);
+        }
+    }
+
+    .why-content { position: relative; z-index: 2; }
+    .why-heading {
+        font-size: 2.2rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 18px;
+        line-height: 1.25;
+    }
+    .why-intro {
+        font-size: 1.05rem;
+        color: #6c757d;
+        line-height: 1.75;
+        margin-bottom: 24px;
+    }
+
+    .why-bullets {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .why-bullets li {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 14px 0;
+        font-size: 1.12rem;
+        color: #1a1a2e;
+        font-weight: 400;
+        line-height: 1.7;
+    }
+    .why-bullets li strong { font-weight: 700; }
+
+    .why-tick {
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 2px solid #ff0000;
+        color: #ff0000;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-top: 2px;
+    }
+
+    /* ============================================
+       CTA
+       ============================================ */
+    .cta-section {
+        padding: 80px 0;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+    .cta-section h2 { letter-spacing: -0.02em; }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 992px) {
+        .hero-section { min-height: 480px; }
+        .hero-section .hero-row { min-height: 480px; }
+        .hero-image-stack { min-height: 480px; }
+        .hero-section .hero-text-col { padding: 60px 40px; }
+        .hero-title { font-size: 2.2rem; }
+        .hero-subtitle { font-size: 1rem; }
+
+        .stats-section { padding: 60px 0; }
+        .stats-heading { font-size: 1.8rem; }
+        .stats-paragraph { font-size: 0.95rem; }
+        .stats-photo-wrap { aspect-ratio: 16 / 10; margin-top: 24px; }
+
+        .why-heading { font-size: 1.8rem; }
+        .why-intro { font-size: 1rem; }
+        .why-bullets li { font-size: 1.05rem; }
+    }
+    @media (max-width: 768px) {
+        .hero-section { min-height: 420px; }
+        .hero-section .hero-row { min-height: 420px; }
+        .hero-image-stack { min-height: 420px; }
+        .hero-section .hero-text-col { padding: 40px 22px; }
+        .hero-title { font-size: 1.6rem; margin-bottom: 12px; }
+        .hero-subtitle { font-size: 0.9rem; margin: 12px 0 20px; }
+        .hero-buttons { gap: 8px; }
+        .btn-gold, .btn-outline-gold { padding: 10px 18px; font-size: 0.82rem; }
+
+        .section-title { font-size: 1.7rem; }
+
+        .project-card { padding: 24px 20px; min-height: 0; }
+        .project-title { font-size: 1.15rem; }
+        .project-desc { font-size: 0.9rem; }
+
+        .unified-block { padding: 24px 20px; }
+
+        .projects-split { grid-template-columns: 1fr; gap: 40px; }
+
+        .why-section { padding: 60px 0; }
+        .why-heading { font-size: 1.5rem; }
+        .why-intro { font-size: 0.98rem; }
+        .why-bullets li { font-size: 1rem; }
+        .why-tick { width: 26px; height: 26px; font-size: 0.85rem; }
+        .why-youtube-overlay .youtube-circle { width: 68px; height: 68px; font-size: 1.9rem; }
+
+        /* Headings centred on mobile */
+        .hero-title,
+        .stats-heading,
+        .section-title,
+        .why-heading,
+        .why-intro,
+        .cta-section h2 { text-align: center; }
+
+        .unified-block .section-header { text-align: center; }
+        .section-subtitle { text-align: center; }
+        .hero-text-col .hero-inner-text { text-align: center; }
+        .hero-buttons { justify-content: center; }
+        .stats-section .col-lg-5 { text-align: center; }
+        .why-content .why-intro { text-align: center; }
+    }
+    @media (max-width: 576px) {
+        .stats-section { padding: 50px 0; }
+        .stats-heading { font-size: 1.4rem; }
+        .stats-paragraph { font-size: 0.92rem; line-height: 1.65; }
+        .stats-photo-wrap { aspect-ratio: 4 / 3; }
+
+        .projects-section { padding: 50px 0; }
+        .project-title { font-size: 1.1rem; }
+        .project-desc { font-size: 0.88rem; }
+
+        .unified-block { padding: 20px 16px; }
+        .client-item { padding: 11px 12px; }
+
+        .why-image-wrap { aspect-ratio: 4 / 3; }
+        .why-bullets li { font-size: 0.96rem; line-height: 1.65; }
+        .why-tick { width: 24px; height: 24px; font-size: 0.8rem; }
+        .why-youtube-overlay .youtube-circle { width: 60px; height: 60px; font-size: 1.6rem; }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- ============================================
+     HERO SECTION
+     ============================================ -->
+<section class="hero-section">
+    <div class="hero-container">
+        <div class="hero-row row g-0">
+            <div class="col-7 col-lg-6 hero-text-col">
+                <div class="hero-inner-text">
+
+                    <div class="hero-badge">
+                        <i class="bi bi-stars"></i>
+                        Trusted technology partner since 2024
+                    </div>
+
+                    <h1 class="hero-title">
+                        Build the Future with <span>Modern Technology</span>
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        Innovative technology education solutions from web platforms
+                        and mobile apps to cloud infrastructure and data-driven systems.
+                        We build with proven, real-world tools that scale with your business.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="{% url 'core:contact' %}" class="btn-gold">
+                            <i class="bi bi-chat-dots"></i> Get Started
+                        </a>
+                        <a href="{% url 'core:projects_list' %}" class="btn-outline-gold">
+                            <i class="bi bi-grid"></i> Our Projects
+                        </a>
+                    </div>
+
+                    <div class="hero-trust">
+                        <div class="trust-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Free consultation</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>On-time delivery</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>24/7 support</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-5 col-lg-6 hero-image-col">
+                <div class="hero-image-stack" id="heroImageStack">
+                    <div class="hero-slide active" style="background-image: url('{% static 'images/pic2.jpeg' %}');"></div>
+                    <div class="hero-slide" style="background-image: url('{% static 'images/pic4.jpeg' %}');"></div>
+                    <div class="hero-slide" style="background-image: url('{% static 'images/pic3.jpeg' %}');"></div>
+                    <div class="hero-slide" style="background-image: url('{% static 'images/pic5.jpeg' %}');"></div>
+                    <!-- Dots removed -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================
+     STATS SECTION
+     ============================================ -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <h2 class="stats-heading">Learn. Build. <span>Grow.</span></h2>
+                <p class="stats-paragraph">
+                    Get inspired by what technology can do and what it <strong>should</strong> do.
+                    Learn the tools that shape the modern world. Know what it needs.
+                </p>
+                <p class="stats-paragraph">
+                    Every layer matters from the code that runs on a server to the person who feels its impact.
+                </p>
+            </div>
+            <div class="col-lg-7">
+                <div class="stats-photo-wrap">
+                    <img src="{% static 'images/pic4.jpeg' %}"
+                         alt="People and technology working together"
+                         class="stats-photo"
+                         loading="lazy">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================
+     PROJECTS + CLIENTS
+     ============================================ -->
+<section class="projects-section">
+    <div class="container">
+        <div class="projects-split">
+
+            <!-- LEFT: PROJECTS -->
+            <div class="unified-block projects-block">
+                <div class="section-header">
+                    <h2 class="section-title">Our <span>Projects</span></h2>
+                    <p class="section-subtitle mb-0">Real work, real impact — across communities and causes</p>
+                </div>
+
+                {% if projects_posts %}
+                <div id="projectsCarousel"
+                     class="carousel slide projects-carousel"
+                     data-bs-ride="carousel"
+                     data-bs-interval="4000"
+                     data-bs-touch="false"
+                     data-bs-wrap="true">
+
+                    <div class="carousel-inner">
+                        {% for project in projects_posts %}
+                        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                            {% if project.website_url %}
+                            <a href="{{ project.website_url }}" target="_blank" rel="noopener" class="project-card">
+                                <h3 class="project-title">{{ project.title }}</h3>
+                                <p class="project-desc">{{ project.description }}</p>
+                                <span class="project-link">
+                                    Visit Website <i class="bi bi-box-arrow-up-right"></i>
+                                </span>
+                            </a>
+                            {% else %}
+                            <div class="project-card">
+                                <h3 class="project-title">{{ project.title }}</h3>
+                                <p class="project-desc">{{ project.description }}</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="projects-actions">
+                    <a href="{% url 'core:projects_list' %}" class="btn-gold">
+                        View All Projects <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+
+                {% else %}
+                <div class="projects-empty">
+                    <i class="bi bi-folder2-open"></i>
+                    <h5 class="mb-2">No projects to show yet</h5>
+                    <p class="mb-0">Add projects from the admin dashboard and they will appear here.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- RIGHT: CLIENTS -->
+            <div class="unified-block clients-block">
+                <div class="section-header">
+                    <h2 class="section-title">Our <span>Clients</span></h2>
+                    <p class="section-subtitle mb-0">Organisations that trust us to build and deliver</p>
+                </div>
+
+                {% if clients %}
+                <div class="clients-list">
+                    {% for client in clients %}
+                        {% if client.website_url %}
+                        <a href="{{ client.website_url }}" target="_blank" rel="noopener" class="client-item">
+                        {% else %}
+                        <div class="client-item">
+                        {% endif %}
+                            <div class="client-logo">
+                                {% if client.logo %}
+                                <img src="{{ client.logo.url }}" alt="{{ client.name }}">
+                                {% else %}
+                                <span class="initials">{{ client.name|slice:":2"|upper }}</span>
+                                {% endif %}
+                            </div>
+                            <div class="client-info">
+                                <p class="client-name">{{ client.name }}</p>
+                            </div>
+                            {% if client.website_url %}
+                            <i class="bi bi-box-arrow-up-right client-arrow"></i>
+                            {% endif %}
+                        {% if client.website_url %}
+                        </a>
+                        {% else %}
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <div class="clients-actions">
+                    <a href="{% url 'core:clients_list' %}" class="btn-outline-gold">
+                        View All Clients <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+                {% else %}
+                <div class="clients-empty">
+                    <i class="bi bi-people d-block mb-2" style="font-size:2rem;color:#e0a800;"></i>
+                    No clients to show yet.
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================
+     WHY CHOOSE US
+     ============================================ -->
+<section class="why-section">
+    <div class="container">
+        <div class="why-wrapper">
+
+            <div class="why-image-wrap">
+                <img src="{% static 'images/pic4.jpeg' %}"
+                     alt="Our team at work"
+                     loading="lazy">
+
+                <a href="https://www.youtube.com/@RealifeTechnologies"
+                   target="_blank"
+                   rel="noopener"
+                   class="why-youtube-overlay"
+                   aria-label="Watch our work on YouTube">
+                    <span class="youtube-circle">
+                        <i class="bi bi-youtube"></i>
+                    </span>
+                </a>
+            </div>
+
+            <div class="why-content">
+                <h2 class="why-heading">WHY CHOOSE <span>REAL LIFE TECHNOLOGIES</span></h2>
+                <p class="why-intro">
+                    Here is what our clients get when they work with us.
+                </p>
+
+                <ul class="why-bullets">
+                    <li>
+                        <span class="why-tick"><i class="bi bi-check-lg"></i></span>
+                        <span>
+                            <strong>Skilled workers</strong> with hands-on engineering experience.
+                            Every team member has shipped real systems, not just studied theory,
+                            so the code you get has already survived the pressure of production.
+                        </span>
+                    </li>
+                    <li>
+                        <span class="why-tick"><i class="bi bi-check-lg"></i></span>
+                        <span>
+                            A <strong>passionate team</strong> that cares about every project.
+                            We treat your goals as our own, follow through on every detail,
+                            and take pride in the outcome long after the invoice is paid.
+                        </span>
+                    </li>
+                    <li>
+                        <span class="why-tick"><i class="bi bi-check-lg"></i></span>
+                        <span>
+                            <strong>Fast and reliable delivery</strong>, project after project.
+                            Clear timelines, honest milestones, and no surprises we ship on
+                            schedule and communicate early if anything is at risk.
+                        </span>
+                    </li>
+                    <li>
+                        <span class="why-tick"><i class="bi bi-check-lg"></i></span>
+                        <span>
+                            <strong>Good training and continuous skills development</strong>.
+                            Our team is constantly learning new tools and practices, so your
+                            project benefits from current, industry-grade knowledge.
+                        </span>
+                    </li>
+                    <li>
+                        <span class="why-tick"><i class="bi bi-check-lg"></i></span>
+                        <span>
+                            <strong>Clear communication and support</strong> after launch.
+                            We answer the phone, patch issues, and keep improving the system
+                            long after it goes live — you are never left on your own.
+                        </span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+    (function () {
+        var stack = document.getElementById('heroImageStack');
+        if (!stack) return;
+
+        var slides = stack.querySelectorAll('.hero-slide');
+        if (!slides.length) return;
+
+        var current = 0;
+        var INTERVAL = 4500;
+        var timer = null;
+
+        function showSlide(index) {
+            slides[current].classList.remove('active');
+            current = index;
+            slides[current].classList.add('active');
+        }
+
+        function next() {
+            showSlide((current + 1) % slides.length);
+        }
+
+        function startTimer() {
+            stopTimer();
+            timer = setInterval(next, INTERVAL);
+        }
+
+        function stopTimer() {
+            if (timer) { clearInterval(timer); timer = null; }
+        }
+
+        stack.addEventListener('mouseenter', stopTimer);
+        stack.addEventListener('mouseleave', startTimer);
+
+        startTimer();
+    })();
+</script>
+{% endblock %}

@@ -1,0 +1,615 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Apply for Internship — Realife Technologies{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ============================================
+       STANDARD FONTS EVERYWHERE
+       ============================================ */
+    body,
+    h1, h2, h3, h4, h5, h6,
+    p, span, a, li, div, button, input, select, textarea, label {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+    }
+
+    /* ============================================
+       HERO CAROUSEL
+       ============================================ */
+    .internship-hero-carousel {
+        position: relative;
+        width: 100%;
+        height: 460px;
+        overflow: hidden;
+        background: #1a1a2e;
+    }
+    .internship-hero-carousel .carousel-item {
+        height: 460px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+    }
+    /* Keeps the tint neutral — image colors preserved */
+    .internship-hero-carousel .carousel-item::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(26, 26, 46, 0.65) 0%, rgba(22, 33, 62, 0.45) 50%, rgba(15, 52, 96, 0.65) 100%);
+    }
+    .internship-hero-caption {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        z-index: 2;
+        padding: 20px;
+    }
+    .internship-hero-caption h1 {
+        color: #fff !important;
+        font-weight: 800;
+        font-size: 2.8rem;
+        margin-bottom: 14px;
+        text-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
+    }
+    .internship-hero-caption p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.15rem;
+        max-width: 680px;
+        margin: 0 auto;
+    }
+    .internship-hero-caption .hero-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: rgba(245, 200, 66, 0.18);
+        border: 2px solid #f5c842;
+        color: #f5c842;
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+    }
+    .internship-hero-carousel .carousel-indicators [data-bs-target] {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #f5c842;
+        opacity: 0.5;
+        border: none;
+    }
+    .internship-hero-carousel .carousel-indicators .active {
+        opacity: 1;
+        width: 26px;
+        border-radius: 6px;
+    }
+
+    /* ============================================
+       CAROUSEL ARROWS — red, bold, nice-looking
+       ============================================ */
+    .internship-hero-carousel .carousel-control-prev,
+    .internship-hero-carousel .carousel-control-next {
+        width: 70px;
+        opacity: 1;
+        z-index: 3;
+        transition: transform 0.25s ease;
+    }
+    .internship-hero-carousel .carousel-control-prev:hover,
+    .internship-hero-carousel .carousel-control-next:hover {
+        transform: scale(1.06);
+    }
+
+    .internship-hero-carousel .carousel-control-prev-icon,
+    .internship-hero-carousel .carousel-control-next-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: #dc2626;
+        background-size: 42%;
+        background-position: center;
+        background-repeat: no-repeat;
+        border: 3px solid #ffffff;
+        box-shadow:
+            0 10px 26px rgba(220, 38, 38, 0.5),
+            0 0 0 0 rgba(220, 38, 38, 0.5);
+        transition: background-color 0.25s ease,
+                    box-shadow 0.25s ease,
+                    transform 0.25s ease;
+    }
+
+    /* Override Bootstrap's default arrow SVGs with bold white chevrons */
+    .internship-hero-carousel .carousel-control-prev-icon {
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3E%3Cpath d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z'/%3E%3C/svg%3E");
+    }
+    .internship-hero-carousel .carousel-control-next-icon {
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3E%3Cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    }
+
+    .internship-hero-carousel .carousel-control-prev:hover .carousel-control-prev-icon,
+    .internship-hero-carousel .carousel-control-next:hover .carousel-control-next-icon {
+        background-color: #b91c1c;
+        box-shadow:
+            0 14px 34px rgba(220, 38, 38, 0.65),
+            0 0 0 8px rgba(220, 38, 38, 0.18);
+        transform: scale(1.08);
+    }
+
+    @media (max-width: 768px) {
+        .internship-hero-carousel,
+        .internship-hero-carousel .carousel-item { height: 380px; }
+        .internship-hero-caption h1 { font-size: 1.9rem; }
+        .internship-hero-caption p { font-size: 1rem; }
+        .internship-hero-caption .hero-icon { width: 68px; height: 68px; font-size: 1.8rem; }
+
+        .internship-hero-carousel .carousel-control-prev,
+        .internship-hero-carousel .carousel-control-next { width: 52px; }
+        .internship-hero-carousel .carousel-control-prev-icon,
+        .internship-hero-carousel .carousel-control-next-icon {
+            width: 46px;
+            height: 46px;
+            border-width: 2px;
+        }
+    }
+
+    /* ============================================
+       HOW IT WORKS SECTION
+       ============================================ */
+    .how-section {
+        padding: 90px 0;
+        background: #f8f9fa;
+    }
+    .how-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 60px;
+        align-items: center;
+    }
+    .how-content h2 {
+        font-size: 2.3rem;
+        font-weight: 800;
+        color: #1a1a2e;
+        margin-bottom: 20px;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+    }
+    .how-content h2 span { color: #dc2626; }
+    .how-content p {
+        font-size: 1.02rem;
+        line-height: 1.8;
+        color: #4a5568;
+        margin-bottom: 16px;
+    }
+    .how-steps {
+        list-style: none;
+        padding: 0;
+        margin: 24px 0 28px;
+    }
+    .how-steps li {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 10px 0;
+        font-size: 1rem;
+        color: #1a1a2e;
+        line-height: 1.65;
+    }
+    .how-steps .step-num {
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #dc2626;
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.95rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+    }
+
+    /* Big red apply button */
+    .btn-apply-big {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: #dc2626;
+        color: #fff !important;
+        font-weight: 700;
+        font-size: 1.08rem;
+        padding: 16px 42px;
+        border-radius: 10px;
+        border: 2px solid #dc2626;
+        text-decoration: none;
+        letter-spacing: 0.4px;
+        transition: all 0.25s ease;
+        box-shadow: 0 10px 28px rgba(220, 38, 38, 0.35);
+        margin-top: 8px;
+        cursor: pointer;
+    }
+    .btn-apply-big:hover,
+    .btn-apply-big:focus {
+        background: #b91c1c;
+        border-color: #b91c1c;
+        color: #fff !important;
+        transform: translateY(-3px);
+        box-shadow: 0 14px 34px rgba(220, 38, 38, 0.5);
+    }
+    .btn-apply-big i { font-size: 1.15rem; }
+
+    /* ============================================
+       POLYGON IMAGE
+       ============================================ */
+    .how-image-wrap {
+        position: relative;
+        width: 100%;
+        max-width: 620px;
+        margin: 0 auto;
+        aspect-ratio: 1 / 1;
+        isolation: isolate;
+    }
+
+    .how-image-wrap::before {
+        content: '';
+        position: absolute;
+        inset: -40px;
+        z-index: -1;
+        background-image: radial-gradient(
+            rgba(26, 26, 46, 0.14) 1.6px,
+            transparent 1.6px
+        );
+        background-size: 22px 22px;
+        pointer-events: none;
+    }
+
+    .how-image-polygon {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        clip-path: polygon(
+            25% 0%,
+            75% 0%,
+            100% 50%,
+            75% 100%,
+            25% 100%,
+            0% 50%
+        );
+        border: 8px solid #f5c842;
+        box-sizing: border-box;
+        box-shadow: 0 25px 60px rgba(26, 26, 46, 0.28),
+                    0 0 30px rgba(245, 200, 66, 0.28);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        position: relative;
+        z-index: 1;
+    }
+    .how-image-wrap:hover .how-image-polygon {
+        transform: scale(1.02);
+        box-shadow: 0 30px 70px rgba(26, 26, 46, 0.35),
+                    0 0 40px rgba(245, 200, 66, 0.4);
+    }
+
+    @media (max-width: 992px) {
+        .how-section { padding: 60px 0; }
+        .how-grid {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        .how-content h2 { font-size: 1.9rem; text-align: center; }
+        .how-content p,
+        .how-steps li { text-align: left; }
+        .how-image-wrap { max-width: 480px; }
+        .how-image-wrap::before { inset: -28px; }
+        .btn-apply-big {
+            display: flex;
+            width: 100%;
+            justify-content: center;
+        }
+    }
+    @media (max-width: 576px) {
+        .how-content h2 { font-size: 1.6rem; }
+        .how-content p { font-size: 0.96rem; }
+        .how-steps li { font-size: 0.95rem; }
+        .btn-apply-big { font-size: 1rem; padding: 14px 28px; }
+        .how-image-wrap { max-width: 340px; }
+        .how-image-wrap::before { inset: -20px; }
+        .how-image-polygon { border-width: 6px; }
+    }
+
+    /* ============================================
+       FORM SECTION — hidden by default
+       ============================================ */
+    .internship-section {
+        padding: 70px 0 80px;
+        background: #ffffff;
+        scroll-margin-top: 80px;
+        display: none;
+    }
+    .internship-section.is-visible {
+        display: block;
+    }
+
+    .internship-card {
+        background: #f8f9fa;
+        border-radius: 18px;
+        padding: 40px 36px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        max-width: 820px;
+        margin: 0 auto;
+    }
+    .internship-card .form-heading {
+        text-align: center;
+        margin-bottom: 28px;
+    }
+    .internship-card .form-heading h2 {
+        font-size: 1.9rem;
+        font-weight: 800;
+        color: #1a1a2e;
+        margin-bottom: 6px;
+    }
+    .internship-card .form-heading p {
+        color: #6c757d;
+        font-size: 0.95rem;
+        margin: 0;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #1a1a2e;
+        font-size: 0.92rem;
+        margin-bottom: 6px;
+    }
+    .form-label .req { color: #dc2626; }
+    .form-control, .form-select {
+        border-radius: 10px;
+        padding: 11px 14px;
+        font-size: 0.95rem;
+        border: 1px solid #d8dce6;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #f5c842;
+        box-shadow: 0 0 0 3px rgba(245, 200, 66, 0.2);
+    }
+
+    .btn-submit-internship {
+        background: #dc2626;
+        color: #fff;
+        border: 2px solid #dc2626;
+        padding: 14px 40px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.3px;
+        transition: all 0.2s ease;
+    }
+    .btn-submit-internship:hover {
+        background: #b91c1c;
+        border-color: #b91c1c;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(220, 38, 38, 0.35);
+    }
+
+    .internship-note {
+        text-align: center;
+        color: #6c757d;
+        font-size: 0.88rem;
+        margin-top: 18px;
+    }
+
+    @media (max-width: 576px) {
+        .internship-card { padding: 28px 22px; }
+        .btn-submit-internship { width: 100%; }
+    }
+
+    html { scroll-behavior: smooth; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ============================================
+     HERO CAROUSEL
+     ============================================ -->
+<div id="internshipHero" class="carousel slide internship-hero-carousel" data-bs-ride="carousel" data-bs-interval="4500">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#internshipHero" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#internshipHero" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#internshipHero" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+
+    <div class="carousel-inner">
+        <div class="carousel-item active"
+             style="background-image: url('{% static 'images/pic3.jpeg' %}');">
+            <div class="internship-hero-caption">
+                <div>
+                    <i class="bi bi-mortarboard-fill hero-icon"></i>
+                    <h1>Apply for an Internship</h1>
+                    <p>Join Realife Technologies and grow your skills alongside a team that builds real-world software.</p>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item"
+             style="background-image: url('{% static 'images/pic2.jpeg' %}');">
+            <div class="internship-hero-caption">
+                <div>
+                    <h1>Learn by Building</h1>
+                    <p>Work on live projects, pair with senior engineers, and ship features that real users depend on.</p>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item"
+             style="background-image: url('{% static 'images/pic4.jpeg' %}');">
+            <div class="internship-hero-caption">
+                <div>
+                    <h1>Grow With Us</h1>
+                    <p>Mentorship, feedback, and hands-on experience — everything you need to launch your tech career.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#internshipHero" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#internshipHero" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<!-- ============================================
+     HOW INTERNSHIP IS CONDUCTED
+     ============================================ -->
+<section class="how-section">
+    <div class="container">
+        <div class="how-grid">
+
+            <div class="how-content">
+                <h2>How Our <span>Internship Works</span></h2>
+
+                <p>
+                    Our internship program is designed to be practical, hands-on, and genuinely useful —
+                    for you and for the projects you'll work on. You won't be fetching coffee or shadowing
+                    from a distance; you'll be embedded with our engineering team from day one.
+                </p>
+
+                <ul class="how-steps">
+                    <li>
+                        <span class="step-num">1</span>
+                        <span><strong>Onboarding &amp; orientation</strong> — you meet your mentor, get access to tools, and are introduced to the codebase and team workflow.</span>
+                    </li>
+                    <li>
+                        <span class="step-num">2</span>
+                        <span><strong>Real project assignment</strong> — you're paired with a live project and given tasks that ship to production with senior review.</span>
+                    </li>
+                    <li>
+                        <span class="step-num">3</span>
+                        <span><strong>Weekly mentorship &amp; feedback</strong> — code reviews, one-on-ones, and skill-building sessions help you grow fast.</span>
+                    </li>
+                    <li>
+                        <span class="step-num">4</span>
+                        <span><strong>Final showcase</strong> — you present what you've built, receive a certificate, and top interns are offered continued roles.</span>
+                    </li>
+                </ul>
+
+                <button type="button" id="showFormBtn" class="btn-apply-big">
+                    <i class="bi bi-pencil-square"></i>
+                    Apply Now
+                </button>
+            </div>
+
+            <div class="how-image-wrap">
+                <img src="{% static 'images/pic2.jpeg' %}"
+                     alt="Interns working with our team"
+                     class="how-image-polygon"
+                     loading="lazy">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     APPLICATION FORM — hidden until "Apply Now"
+     ============================================ -->
+<section class="internship-section" id="apply-form">
+    <div class="container">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-4">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="internship-card">
+            <div class="form-heading">
+                <h2>Submit Your Application</h2>
+                <p>Fill in the form below and we'll get back to you within 5 working days.</p>
+            </div>
+
+            <form method="post" action="{% url 'core:internship' %}">
+                {% csrf_token %}
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Full Name <span class="req">*</span></label>
+                        <input type="text" name="full_name" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Email <span class="req">*</span></label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" name="phone" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Institution</label>
+                        <input type="text" name="institution" class="form-control" placeholder="University / College">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Field of Study</label>
+                        <input type="text" name="field_of_study" class="form-control" placeholder="e.g. Computer Science">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Preferred Duration</label>
+                        <select name="duration" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="1 month">1 month</option>
+                            <option value="2 months">2 months</option>
+                            <option value="3 months">3 months</option>
+                            <option value="6 months">6 months</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Why do you want to intern with us?</label>
+                        <textarea name="message" class="form-control" rows="4"
+                                  placeholder="Tell us a bit about yourself, your skills, and what you hope to gain."></textarea>
+                    </div>
+
+                    <div class="col-12 text-center mt-4">
+                        <button type="submit" class="btn-submit-internship">
+                            <i class="bi bi-send-fill me-2"></i> Submit Application
+                        </button>
+                        <p class="internship-note mb-0">
+                            We review every application within 5 working days.
+                        </p>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function () {
+        var btn = document.getElementById('showFormBtn');
+        var section = document.getElementById('apply-form');
+        if (!btn || !section) return;
+
+        btn.addEventListener('click', function () {
+            section.classList.add('is-visible');
+            setTimeout(function () {
+                section.scrollIntoView({ behavior: 'smooth', start: 'start' });
+            }, 50);
+        });
+    })();
+</script>
+{% endblock %}

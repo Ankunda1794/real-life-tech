@@ -1,0 +1,593 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us — Realife Technologies{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ============ STANDARD FONTS ============ */
+    body,
+    h1, h2, h3, h4, h5, h6,
+    p, span, a, li, div, button, input, select, textarea, label {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+    }
+
+    .contact-hero {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        background: #0f3460;
+    }
+    .contact-hero-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        filter: brightness(0.55);
+    }
+    .contact-hero-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px 15px;
+        background: linear-gradient(
+            135deg,
+            rgba(26, 26, 46, 0.75) 0%,
+            rgba(22, 33, 62, 0.65) 50%,
+            rgba(15, 52, 96, 0.75) 100%
+        );
+    }
+    .contact-hero-overlay::before {
+        content: '✉';
+        position: absolute;
+        right: -30px;
+        bottom: -40px;
+        font-size: 260px;
+        color: rgba(245, 200, 66, 0.08);
+        line-height: 1;
+        pointer-events: none;
+    }
+    .contact-hero h1 {
+        color: #ffffff !important;
+        font-weight: 800;
+        font-size: 3rem;
+        margin-bottom: 12px;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
+    }
+    .contact-hero h1 span { color: #f5c842; }
+    .contact-hero p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.15rem;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .info-split-band {
+        background: #ffffff;
+        padding: 70px 0;
+    }
+    .info-split-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 60px;
+        align-items: center;
+    }
+    .info-left { position: relative; }
+    .info-band-heading {
+        color: #1a1a2e;
+        font-weight: 800;
+        font-size: 2rem;
+        margin-bottom: 10px;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+    }
+    .info-band-heading span { color: #f5c842; }
+    .info-band-sub {
+        color: #6c757d;
+        font-size: 1rem;
+        margin-bottom: 28px;
+        line-height: 1.6;
+    }
+
+    .words-carousel {
+        position: relative;
+        min-height: 260px;
+    }
+    .word-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+        pointer-events: none;
+    }
+    .word-slide.active {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+    .info-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 32px 28px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-left: 4px solid #f5c842;
+        position: relative;
+        overflow: hidden;
+    }
+    .info-card .icon {
+        width: 64px;
+        height: 64px;
+        background: linear-gradient(135deg, #f5c842, #e6b83a);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+        box-shadow: 0 8px 22px rgba(245, 200, 66, 0.35);
+    }
+    .info-card .icon i { font-size: 1.6rem; color: #1a1a2e; }
+    .info-card h6 {
+        font-weight: 800;
+        color: #1a1a2e;
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .info-card p {
+        color: #4a5568;
+        font-size: 1rem;
+        margin-bottom: 0;
+        line-height: 1.6;
+        font-weight: 500;
+    }
+    .words-dots { display: flex; gap: 8px; margin-top: 24px; }
+    .words-dots button {
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        background: #f5c842;
+        opacity: 0.35;
+        border: none; padding: 0; cursor: pointer;
+        transition: all 0.25s ease;
+    }
+    .words-dots button.active {
+        opacity: 1; width: 30px; border-radius: 6px;
+    }
+
+    .info-right {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(26, 26, 46, 0.25);
+        aspect-ratio: 4 / 3;
+        background: #0f3460;
+    }
+    .info-right video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border: none;
+        outline: none;
+        z-index: 1;
+        background: transparent;
+    }
+    .video-badge {
+        position: absolute;
+        top: 14px; left: 14px;
+        z-index: 3;
+        background: rgba(26, 26, 46, 0.85);
+        color: #f5c842;
+        font-weight: 700;
+        font-size: 0.8rem;
+        padding: 6px 14px;
+        border-radius: 30px;
+        letter-spacing: 0.5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        backdrop-filter: blur(6px);
+    }
+    .video-badge i { font-size: 0.95rem; }
+    .video-toggle {
+        position: absolute;
+        bottom: 14px; right: 14px;
+        z-index: 3;
+        width: 42px; height: 42px;
+        border-radius: 50%;
+        background: rgba(245, 200, 66, 0.95);
+        color: #1a1a2e;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .video-toggle:hover {
+        transform: scale(1.08);
+        background: #e6b83a;
+    }
+
+    /* ============ CONTACT SECTION ============ */
+    .contact-section {
+        padding: 60px 0;
+        background: #f0f2f5;
+    }
+    .contact-form-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        height: 100%;
+    }
+    .contact-form-card h3 {
+        font-weight: 800;
+        color: #1a1a2e;
+        margin-bottom: 6px;
+        font-size: 1.45rem;
+    }
+    .contact-form-card .subtitle {
+        color: #6c757d;
+        margin-bottom: 24px;
+        font-size: 0.92rem;
+    }
+    .form-label {
+        font-weight: 700;
+        color: #1a1a2e;
+        font-size: 0.9rem;
+    }
+    .form-label .required { color: #dc3545; }
+    .form-control {
+        border-radius: 10px;
+        padding: 12px 15px;
+        border: 1px solid #e0e0e0;
+        font-size: 0.95rem;
+        transition: all 0.25s ease;
+    }
+    .form-control:focus {
+        border-color: #f5c842;
+        box-shadow: 0 0 0 0.2rem rgba(245, 200, 66, 0.2);
+    }
+
+    /* Single Send Message button */
+    .btn-send {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: linear-gradient(135deg, #f5c842, #e6b83a);
+        color: #1a1a2e;
+        padding: 14px 40px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.02rem;
+        border: none;
+        transition: all 0.3s ease;
+        width: 100%;
+        cursor: pointer;
+        margin-top: 6px;
+    }
+    .btn-send:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(245, 200, 66, 0.4);
+        color: #1a1a2e;
+    }
+    .btn-send i { font-size: 1.15rem; }
+
+    .map-container {
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        margin-bottom: 20px;
+    }
+    .map-container iframe {
+        width: 100%; height: 340px;
+        border: none; display: block;
+    }
+    .follow-heading {
+        font-weight: 800;
+        color: #1a1a2e;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        margin-bottom: 10px;
+    }
+    .social-links { display: flex; gap: 14px; }
+    .social-links a {
+        font-size: 1.7rem;
+        transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .social-links a:hover {
+        transform: translateY(-3px) scale(1.08);
+        filter: brightness(1.15);
+    }
+    .social-links a.social-facebook  { color: #1877f2; }
+    .social-links a.social-twitter   { color: #000000; }
+    .social-links a.social-instagram { color: #e1306c; }
+    .social-links a.social-youtube   { color: #ff0000; }
+    .social-links a.social-linkedin  { color: #0a66c2; }
+
+    .alert {
+        border-radius: 10px;
+        border: none;
+        font-weight: 600;
+    }
+    .alert-success { background: #d4edda; color: #155724; }
+    .alert-danger  { background: #f8d7da; color: #721c24; }
+
+    @media (max-width: 992px) {
+        .info-split-grid {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        .info-right { aspect-ratio: 16 / 10; }
+        .words-carousel { min-height: 240px; }
+    }
+    @media (max-width: 768px) {
+        .contact-hero h1 { font-size: 2.2rem; }
+        .contact-hero-overlay::before { font-size: 140px; right: -20px; bottom: -20px; }
+        .contact-form-card { padding: 26px 22px; }
+        .contact-section { padding: 40px 0; }
+        .info-split-band { padding: 45px 0; }
+        .info-band-heading { font-size: 1.55rem; }
+        .words-carousel { min-height: 260px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<section class="contact-hero">
+    <img src="{% static 'images/pic2.jpeg' %}"
+         alt="Contact Realife Technologies"
+         class="contact-hero-img">
+
+    <div class="contact-hero-overlay">
+        <div class="container">
+            <h1>Contact <span>Us</span></h1>
+            <p>0765126851</p>
+        </div>
+    </div>
+</section>
+
+<!-- INFO SPLIT — words LEFT, video RIGHT -->
+<section class="info-split-band">
+    <div class="container">
+        <div class="info-split-grid">
+
+            <div class="info-left">
+                <h2 class="info-band-heading">
+                    How to <span>reach us</span>
+                </h2>
+                <p class="info-band-sub">
+                    We're just a message, a call, or a visit away — pick what works best for you.
+                </p>
+
+                <div class="words-carousel" id="wordsCarousel">
+                    <div class="word-slide active">
+                        <div class="info-card">
+                            <div class="icon"><i class="bi bi-geo-alt"></i></div>
+                            <h6>Our Location</h6>
+                            <p>Kampala, Uganda — visit our office for a face-to-face chat with the team behind your next project.</p>
+                        </div>
+                    </div>
+                    <div class="word-slide">
+                        <div class="info-card">
+                            <div class="icon"><i class="bi bi-envelope"></i></div>
+                            <h6>Email Us</h6>
+                            <p>info@reallifetechnologies.com — send your brief any time. We reply within 24 hours, every working day.</p>
+                        </div>
+                    </div>
+                    <div class="word-slide">
+                        <div class="info-card">
+                            <div class="icon"><i class="bi bi-telephone"></i></div>
+                            <h6>Call Us</h6>
+                            <p>0765126851 — speak directly with our team for quick answers on timelines, pricing, and scope.</p>
+                        </div>
+                    </div>
+                    <div class="word-slide">
+                        <div class="info-card">
+                            <div class="icon"><i class="bi bi-clock"></i></div>
+                            <h6>Working Hours</h6>
+                            <p>Mon–Fri: 8AM – 6PM · Saturday: 9AM – 2PM — we're here when you need us most.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="words-dots" id="wordsDots">
+                    <button class="active" data-slide="0" aria-label="Slide 1"></button>
+                    <button data-slide="1" aria-label="Slide 2"></button>
+                    <button data-slide="2" aria-label="Slide 3"></button>
+                    <button data-slide="3" aria-label="Slide 4"></button>
+                </div>
+            </div>
+
+            <div class="info-right">
+                <span class="video-badge">
+                    <i class="bi bi-geo-alt-fill"></i> Our Location
+                </span>
+
+                <video
+                    id="locationVideo"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto">
+                    <source src="{% static 'videos/location.mp4' %}" type="video/mp4">
+                    <source src="{% static 'videos/location.webm' %}" type="video/webm">
+                </video>
+
+                <button type="button" class="video-toggle" id="videoToggle" aria-label="Pause video">
+                    <i class="bi bi-pause-fill" id="videoToggleIcon"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+    <div class="container">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-4" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row g-4">
+
+            <div class="col-lg-7">
+                <div class="contact-form-card">
+                    <h3>Send Us a Message</h3>
+                    <p class="subtitle">We'll get back to you within 24 hours.</p>
+
+                    <form method="post" action="{% url 'core:contact' %}">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name <span class="required">*</span></label>
+                                <input type="text" name="name" class="form-control"
+                                       placeholder="Enter your full name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address <span class="required">*</span></label>
+                                <input type="email" name="email" class="form-control"
+                                       placeholder="you@example.com" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Contact / Phone Number</label>
+                                <input type="tel" name="phone" class="form-control"
+                                       placeholder="e.g. +256 765 126 851">
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Subject <span class="required">*</span></label>
+                                <input type="text" name="subject" class="form-control"
+                                       placeholder="How can we help you?" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Message <span class="required">*</span></label>
+                                <textarea name="message" class="form-control" rows="5"
+                                          placeholder="Tell us about your project or question..."
+                                          required></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit" class="btn-send">
+                                    <i class="bi bi-send"></i> Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="contact-form-card">
+                    <h3>Find Us</h3>
+                    <p class="subtitle">Visit our office location.</p>
+
+                    <div class="map-container">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.211!2d32.5825!3d0.3476!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbb6f7a2b2b2b%3A0x0!2sKampala%2C%20Uganda!5e0!3m2!1sen!2sug!4v1699999999999!5m2!1sen!2sug"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                    <div>
+                        <p class="follow-heading">Follow Us</p>
+                        <div class="social-links">
+                            <a href="#" class="social-facebook" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="social-twitter" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#" class="social-instagram" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="social-youtube" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                            <a href="#" class="social-linkedin" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function () {
+        /* ---------- Words carousel ---------- */
+        var slides = document.querySelectorAll('#wordsCarousel .word-slide');
+        var dots = document.querySelectorAll('#wordsDots button');
+
+        if (slides.length && dots.length) {
+            var current = 0, INTERVAL = 4000, timer = null;
+
+            function show(i) {
+                slides[current].classList.remove('active');
+                dots[current].classList.remove('active');
+                current = i;
+                slides[current].classList.add('active');
+                dots[current].classList.add('active');
+            }
+            function nextSlide() { show((current + 1) % slides.length); }
+            function start() { stop(); timer = setInterval(nextSlide, INTERVAL); }
+            function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+            dots.forEach(function (dot) {
+                dot.addEventListener('click', function () {
+                    var i = parseInt(dot.getAttribute('data-slide'), 10);
+                    if (!isNaN(i)) { show(i); start(); }
+                });
+            });
+
+            var wrapper = document.getElementById('wordsCarousel');
+            wrapper.addEventListener('mouseenter', stop);
+            wrapper.addEventListener('mouseleave', start);
+            start();
+        }
+
+        /* ---------- Video play/pause ---------- */
+        var video = document.getElementById('locationVideo');
+        var toggle = document.getElementById('videoToggle');
+        var icon = document.getElementById('videoToggleIcon');
+
+        if (video && toggle && icon) {
+            toggle.addEventListener('click', function () {
+                if (video.paused) {
+                    video.play();
+                    icon.className = 'bi bi-pause-fill';
+                    toggle.setAttribute('aria-label', 'Pause video');
+                } else {
+                    video.pause();
+                    icon.className = 'bi bi-play-fill';
+                    toggle.setAttribute('aria-label', 'Play video');
+                }
+            });
+        }
+    })();
+</script>
+{% endblock %}

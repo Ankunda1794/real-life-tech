@@ -1,0 +1,365 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}About Us - Real Life Technologies{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --navy: #1a1a2e;
+        --gold: #f5c842;
+        --gold-dark: #e6b83a;
+        --service-color: #0f3460;
+    }
+
+    /* ============ STANDARD FONTS EVERYWHERE ============ */
+    body,
+    h1, h2, h3, h4, h5, h6,
+    p, span, a, li, div, button {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+    }
+
+    body { color: #1a1a2e; }
+
+    /* ============ UNIFORM HEADINGS ============ */
+    h1, h2, h3, h4, h5, h6,
+    .display-1, .display-2, .display-3, .display-4, .display-5 {
+        color: var(--navy) !important;
+        font-weight: 700;
+    }
+    .accent-text { color: var(--gold) !important; }
+
+    .services-heading {
+        color: var(--service-color) !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.5px;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    .services-heading::after {
+        content: '';
+        position: absolute;
+        left: 0; bottom: 0;
+        width: 60px; height: 3px;
+        background: var(--gold);
+        border-radius: 2px;
+    }
+
+    /* ============ HERO — background image band with auto height ============ */
+    .about-hero {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        background: #0f3460;
+    }
+    .about-hero-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        filter: brightness(0.55);
+    }
+    .about-hero-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px 15px;
+        background: linear-gradient(
+            135deg,
+            rgba(26, 26, 46, 0.75) 0%,
+            rgba(22, 33, 62, 0.65) 50%,
+            rgba(15, 52, 96, 0.75) 100%
+        );
+    }
+    .about-hero h1 {
+        color: #fff !important;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    }
+    .about-hero-overlay::before {
+        content: '</>';
+        position: absolute;
+        right: -30px; bottom: -40px;
+        font-size: 260px;
+        color: rgba(245, 200, 66, 0.06);
+        font-weight: bold;
+        pointer-events: none;
+        line-height: 1;
+    }
+
+    /* ============ VENN IMAGES ============ */
+    .venn-wrap {
+        position: relative;
+        width: 100%;
+        max-width: 520px;
+        height: 480px;
+        margin: 0 auto;
+    }
+    .venn-img {
+        position: absolute;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 6px solid #ffffff;
+        box-shadow: 0 20px 50px rgba(26, 26, 46, 0.25);
+        transition: transform 0.4s ease;
+    }
+    .venn-img.img-1 {
+        width: 320px; height: 320px;
+        top: 0; left: 0;
+        z-index: 2;
+        outline: 5px solid var(--gold);
+    }
+    .venn-img.img-2 {
+        width: 260px; height: 260px;
+        bottom: 20px; right: 0;
+        z-index: 1;
+        outline: 5px solid var(--navy);
+    }
+    .venn-img:hover { transform: scale(1.04); z-index: 5; }
+    .venn-wrap::before {
+        content: '';
+        position: absolute;
+        width: 200px; height: 200px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(245, 200, 66, 0.25) 0%, transparent 70%);
+        top: -30px; right: 40px;
+        z-index: 0;
+    }
+
+    @media (max-width: 991px) {
+        .venn-wrap { height: 440px; }
+        .venn-img.img-1 { width: 290px; height: 290px; }
+        .venn-img.img-2 { width: 230px; height: 230px; bottom: 15px; }
+    }
+    @media (max-width: 768px) {
+        .venn-wrap { height: 380px; max-width: 380px; }
+        .venn-img.img-1 { width: 240px; height: 240px; }
+        .venn-img.img-2 { width: 190px; height: 190px; bottom: 10px; }
+        .venn-img { border: 4px solid #ffffff; }
+        .venn-img.img-1, .venn-img.img-2 { outline-width: 4px; }
+    }
+    @media (max-width: 480px) {
+        .venn-wrap { height: 320px; max-width: 320px; }
+        .venn-img.img-1 { width: 200px; height: 200px; }
+        .venn-img.img-2 { width: 160px; height: 160px; bottom: 5px; }
+    }
+
+    /* ============ SERVICE LIST ============ */
+    .service-list { list-style: none; padding: 0; margin: 0; }
+    .service-list li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        font-size: 1rem;
+        color: #1a1a2e;
+        font-weight: 600;
+        transition: padding-left 0.2s ease;
+    }
+    .service-list li:hover { padding-left: 6px; }
+    .service-list li i {
+        color: var(--gold);
+        font-size: 1.3rem;
+        font-weight: 900;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+
+    /* ============ TEAM AVATARS ============ */
+    .team-avatar {
+        width: 100px; height: 100px;
+        background: linear-gradient(135deg, #1a1a2e, #0f3460);
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        overflow: hidden;
+        border: 3px solid var(--gold);
+    }
+    .team-photo {
+        width: 100%; height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    /* ============ BUTTONS ============ */
+    .btn-gold {
+        background: var(--gold);
+        color: var(--navy);
+        padding: 14px 40px;
+        border-radius: 50px;
+        font-weight: 600;
+        border: none;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-gold:hover {
+        background: var(--gold-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(245, 200, 66, 0.3);
+        color: var(--navy);
+    }
+
+    .card {
+        border-radius: 15px !important;
+        transition: all 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(245, 200, 66, 0.15) !important;
+    }
+
+    .cta-section {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+    .cta-section h2 { color: #fff !important; }
+
+    @media (max-width: 768px) {
+        .about-hero h1 { font-size: 2.2rem; }
+        .about-hero-overlay::before { font-size: 150px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ============================================
+     HERO — background image band (auto height)
+     ============================================ -->
+<section class="about-hero">
+    <img src="{% static 'images/pic2.jpeg' %}"
+         alt="Real Life Technologies — About Us banner"
+         class="about-hero-img">
+
+    <div class="about-hero-overlay">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-3 fw-bold mb-4">
+                        About <span class="accent-text">US</span>
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     ABOUT REAL LIFE TECH
+     ============================================ -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="venn-wrap">
+                    <img src="{% static 'images/pic.JPG' %}" class="venn-img img-1"
+                         alt="Real Life Technologies team">
+                    <img src="{% static 'images/pic2.jpeg' %}" class="venn-img img-2"
+                         alt="Real Life Technologies projects">
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <h2 class="display-5 mb-4 text-center">ABOUT REAL LIFE TECHNOLOGIES</h2>
+                <p class="lead text-muted">
+                    Founded in 2024, Real Life Technologies is a company built to solve
+                    real problems with real technology.
+                </p>
+                <p class="mb-4">
+                    We started with a simple belief: technology should make everyday life
+                    and business easier, faster and more reliable. From web platforms and
+                    mobile experiences to cloud infrastructure and data-driven systems,
+                    we build with proven, industry-standard tools and deliver solutions
+                    that work in the real world, not just in a demo.
+                </p>
+
+                <h5 class="services-heading mb-3">Our Services</h5>
+                <ul class="service-list">
+                    <li><i class="bi bi-check-circle-fill"></i> <span>Software Development</span></li>
+                    <li><i class="bi bi-check-circle-fill"></i> <span>Web &amp; Mobile Applications</span></li>
+                    <li><i class="bi bi-check-circle-fill"></i> <span>Cloud Solutions</span></li>
+                    <li><i class="bi bi-check-circle-fill"></i> <span>AI &amp; Machine Learning</span></li>
+                    <li><i class="bi bi-check-circle-fill"></i> <span>IT Consulting</span></li>
+                    <li><i class="bi bi-check-circle-fill"></i> <span>Cybersecurity &amp; DevOps</span></li>
+                    <li><i class="bi bi-check-circle-fill"></i> <span>UI/UX Design &amp; Branding</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     MEET THE TEAM (from database via API)
+     ============================================ -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5">Meet Our <span class="accent-text">Team</span></h2>
+            <p class="text-muted">The talented people behind Real Life Technologies</p>
+        </div>
+        <div class="row g-4" id="team-container">
+            <div class="col-12 text-center text-muted">
+                <p>Loading team...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const TEAM_API = '/api/team/';
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    async function loadTeam() {
+        const container = document.getElementById('team-container');
+        try {
+            const res = await fetch(TEAM_API);
+            if (!res.ok) throw new Error('Failed to load team');
+            const members = await res.json();
+
+            if (!members.length) {
+                container.innerHTML =
+                    '<div class="col-12 text-center text-muted"><p>Team information coming soon.</p></div>';
+                return;
+            }
+
+            container.innerHTML = members.map(m => `
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="team-avatar mb-3">
+                                ${m.photo
+                                    ? `<img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.name)}" class="team-photo">`
+                                    : `<i class="bi bi-person display-4 text-white" aria-hidden="true"></i>`}
+                            </div>
+                            <h5 class="fw-bold">${escapeHtml(m.name)}</h5>
+                            <p class="accent-text small fw-bold mb-2">${escapeHtml(m.role)}</p>
+                            <p class="text-muted small">${escapeHtml(m.bio) || ''}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        } catch (err) {
+            container.innerHTML =
+                '<div class="col-12 text-center text-muted"><p>Team information coming soon.</p></div>';
+            console.error(err);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadTeam);
+</script>
+{% endblock %}
