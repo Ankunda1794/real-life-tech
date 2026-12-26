@@ -7,6 +7,7 @@
     <title>{% block title %}Realife Technologies{% endblock %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    {% block extra_head %}{% endblock %}
     {% block extra_css %}{% endblock %}
 
     <style>
@@ -568,7 +569,6 @@
             filter: brightness(1.08);
             color: #ffffff;
         }
-        /* Brand colours */
         .footer-social a.social-facebook   { background: #1877f2; }
         .footer-social a.social-twitter    { background: #000000; }
         .footer-social a.social-linkedin   { background: #0a66c2; }
@@ -611,7 +611,6 @@
             </button>
             <div class="collapse navbar-collapse" id="navMenu">
 
-                <!-- X close button (mobile only) -->
                 <button type="button" class="mobile-menu-close" data-bs-toggle="collapse"
                         data-bs-target="#navMenu" aria-label="Close menu">
                     <i class="bi bi-x-lg"></i>
@@ -667,6 +666,12 @@
                     <li class="nav-item"><a class="nav-link" href="{% url 'core:contact' %}">Contact</a></li>
 
                     <li class="nav-item">
+                        <a class="nav-link" href="{% url 'core:login' %}">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
                         <a class="btn-apply-internship" href="{% url 'core:internship' %}">
                             <i class="bi bi-mortarboard-fill"></i>
                             Apply for Internship
@@ -677,29 +682,27 @@
         </div>
     </nav>
 
-    <!-- ============ MESSAGES ============ -->
-    {% if messages %}
-        <div class="container mt-3">
-            {% for message in messages %}
-                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
-                    {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
-            {% endfor %}
-        </div>
-    {% endif %}
-
     <!-- ============ MAIN CONTENT ============ -->
     <main>
+        {% if messages %}
+            <div class="container mt-3">
+                {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
         {% block content %}{% endblock %}
     </main>
 
     <!-- ============================================================
-         REPEATING CTA STRIP — with button-styled CTAs
+         REPEATING CTA STRIP
          ============================================================ -->
     <section class="cta-strip" aria-label="Ready to Build Something Amazing">
         <div class="cta-marquee">
-            <!-- Track 1 -->
             <div class="cta-track">
                 <span class="cta-phrase">
                     <span class="phrase-text">Ready to Build Something Amazing?</span>
@@ -724,7 +727,6 @@
                 <span class="cta-dot"></span>
             </div>
 
-            <!-- Track 2 — duplicate, for seamless loop -->
             <div class="cta-track" aria-hidden="true">
                 <span class="cta-phrase">
                     <span class="phrase-text">Ready to Build Something Amazing?</span>
